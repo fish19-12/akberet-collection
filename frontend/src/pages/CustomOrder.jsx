@@ -27,12 +27,12 @@ const CustomOrder = () => {
   const [photo, setPhoto] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [submittedName, setSubmittedName] = useState("");
 
   const submitCustomOrder = async (event) => {
     event.preventDefault();
     setError("");
-    setSuccess("");
 
     if (!photo || !["image/jpeg", "image/png", "image/webp"].includes(photo.type)) {
       setError(translate("Please upload a JPG, PNG, or WebP inspiration photo."));
@@ -54,11 +54,8 @@ const CustomOrder = () => {
     try {
       setLoading(true);
       await axios.post(`${API_URL}/api/custom-design-requests`, formData);
-      setSuccess(
-        translate(
-          "Your custom order request has been received. We will contact you soon.",
-        ),
-      );
+      setSubmittedName(name.trim());
+      setSubmitted(true);
       setName("");
       setPhone("");
       setAddress("");
@@ -76,6 +73,47 @@ const CustomOrder = () => {
       setLoading(false);
     }
   };
+
+  if (submitted) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#fff7f9] via-white to-[#ffe8ef] px-5 py-20">
+        <section className="w-full max-w-2xl rounded-[2rem] border border-pink-100 bg-white p-8 text-center shadow-xl sm:p-14">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-50 text-5xl text-green-600">
+            <FaCheckCircle aria-hidden="true" />
+          </div>
+          <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-[#c52d62]">
+            🎉 {translate("Request received")}
+          </p>
+          <h1 className="mt-4 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
+            {translate("Thank you")}, {submittedName}!
+          </h1>
+          <h2 className="mt-4 text-lg font-semibold text-gray-800 sm:text-xl">
+            {translate("Your design request has been received.")}
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-gray-600">
+            {translate(
+              "We will call you to confirm your details and explain the next steps.",
+            )}
+          </p>
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link
+              to="/gallery"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c52d62] px-6 py-3 font-semibold text-white transition hover:bg-[#a92353]"
+            >
+              {translate("Continue browsing designs")}
+              <FaArrowRight aria-hidden="true" />
+            </Link>
+            <Link
+              to="/"
+              className="inline-flex items-center justify-center rounded-full border border-gray-200 px-6 py-3 font-semibold text-gray-700 transition hover:border-[#c52d62] hover:text-[#c52d62]"
+            >
+              {translate("Return to home")}
+            </Link>
+          </div>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-[#fff7f9] via-white to-[#ffe8ef] px-5 pb-20 pt-6 sm:px-8 md:pt-32">
@@ -227,16 +265,6 @@ const CustomOrder = () => {
                 {error}
               </p>
             )}
-            {success && (
-              <p
-                role="status"
-                className="flex items-start gap-2 rounded-xl bg-green-50 p-4 text-sm font-medium leading-6 text-green-800"
-              >
-                <FaCheckCircle className="mt-1 shrink-0" aria-hidden="true" />
-                {success}
-              </p>
-            )}
-
             <button
               type="submit"
               disabled={loading}
