@@ -187,7 +187,7 @@ const OrderSuccess = () => {
             mt-2
             "
           >
-            {translate("Thank you for choosing Tesfa")}
+            {translate("Thank you for choosing Akberet")}
           </p>
         </div>{" "}
         <div className="p-6">

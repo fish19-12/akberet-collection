@@ -28,6 +28,7 @@ import OrderSuccess from "./pages/OrderSuccess";
 
 import ChiffonGallery from "./pages/gallery/ChiffonGallery";
 import ModernGallery from "./pages/gallery/ModernGallery";
+import AllDesignsGallery from "./pages/gallery/AllDesignsGallery";
 
 /* ================= SCROLL TO TOP ================= */
 
@@ -76,13 +77,15 @@ min-h-screen
 
             <Route path="/gallery" element={<Gallery />} />
 
+            <Route path="/gallery/all" element={<AllDesignsGallery />} />
+
             <Route path="/reviews" element={<Reviews />} />
 
             <Route path="/booking" element={<Booking />} />
 
             <Route path="/contact" element={<Contact />} />
 
-            {/* ================= TESFA GALLERY CATEGORY ROUTES ================= */}
+            {/* ================= AKBERET GALLERY CATEGORY ROUTES ================= */}
 
             <Route path="/gallery/chiffon" element={<ChiffonGallery />} />
 

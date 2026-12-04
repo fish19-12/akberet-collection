@@ -28,17 +28,17 @@ const translations = {
 };
 
 /* =====================================================
- TESFA PREMIUM SERVICES DATA
+ AKBERET PREMIUM SERVICES DATA
 ===================================================== */
 
 const services = [
   {
-    title: "Luxury Chiffon Collection",
+    title: "Habesha & Cultural Wear",
 
     subtitle: "Signature Feminine Elegance",
 
     description:
-      "Exclusive chiffon designs created with premium fabrics, elegant colors, and timeless beauty.",
+      "Explore Habesha clothing and cultural designs made with care and attention to detail.",
 
     image: chiffonImg,
 
@@ -47,10 +47,10 @@ const services = [
     badge: "Featured",
 
     features: [
-      "Premium Chiffon",
-      "Luxury Colors",
-      "Elegant Finish",
-      "Soft Fabric",
+      "Cultural Style",
+      "Quality Materials",
+      "Careful Finish",
+      "Made with Care",
     ],
   },
 
@@ -156,7 +156,7 @@ text-[#FF2D6F]
           >
             <FaStar className="text-[#F59E0B]" />
 
-            {translate("TESFA COLLECTION")}
+            {translate("AKBERET COLLECTION")}
           </p>
 
           <h1
@@ -192,7 +192,7 @@ leading-relaxed
 "
           >
             {translate(
-              "Discover our chiffon collection and custom designs, created with elegance and care.",
+              "Discover Habesha clothing, diverse fashion designs, and custom creations made for you.",
             )}
           </p>
         </Motion.div>
@@ -478,7 +478,7 @@ transition-all
           ))}
         </div>
       </section>
-      {/* ================= WHY TESFA ================= */}
+      {/* ================= WHY AKBERET ================= */}
 
       <section
         className="
@@ -534,7 +534,7 @@ font-bold
 text-[#FF2D6F]
 "
             >
-              {translate("WHY TESFA")}
+              {translate("WHY AKBERET")}
             </p>
 
             <h2
@@ -740,7 +740,7 @@ font-bold
 text-white/80
 "
           >
-            {translate("TESFA CHIFFON")}
+            {translate("Akberet Collection")}
           </p>
 
           <h2
@@ -776,7 +776,7 @@ leading-relaxed
 "
           >
             {translate(
-              "Choose a chiffon design or create a custom look made especially for you.",
+              "Choose a design from our gallery or request custom clothing created especially for you.",
             )}
           </p>
 

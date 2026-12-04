@@ -31,18 +31,18 @@ const Hero = () => {
   useEffect(() => {
     setDescription(
       translate(
-        "Luxury chiffon, Ethiopian tradition and modern fashion designed by Tesfa Chiffon.",
+        "Explore Akberet Collection designs, Habesha clothing, and custom fashion created around your vision.",
       ),
     );
   }, [language, translate]);
 
   const [text] = useTypewriter({
     words: [
-      translate("Tesfa Chiffon"),
+      translate("Akberet Collection"),
 
       translate("Luxury Ethiopian Fashion"),
 
-      translate("Elegant Bridal Designs"),
+      translate("Habesha Fashion"),
 
       translate("Custom Fashion Creation"),
     ],
@@ -69,7 +69,7 @@ overflow-hidden
       {/* SEO */}
 
       <h1 className="sr-only">
-        {translate("Tesfa Chiffon Luxury Ethiopian Fashion")}
+        {translate("Akberet Collection Luxury Ethiopian Fashion")}
       </h1>
 
       {/* IMAGE */}
@@ -257,8 +257,6 @@ text-white/80
 "
           >
             <span>✨ {translate("Luxury")}</span>
-
-            <span>✨ {translate("Bridal")}</span>
 
             <span>✨ {translate("Custom")}</span>
           </div>

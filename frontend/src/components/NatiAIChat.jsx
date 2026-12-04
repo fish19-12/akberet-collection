@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaPaperPlane, FaTimes, FaMagic } from "react-icons/fa";
+import {
+  FaPaperPlane,
+  FaTimes,
+  FaMagic,
+  FaTelegramPlane,
+} from "react-icons/fa";
 
 import axios from "axios";
 import logo from "../assets/logo.jpg";
@@ -8,11 +13,11 @@ import logo from "../assets/logo.jpg";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const starterPrompts = [
-  "How can I order a chiffon dress?",
+  "How can I order a design from the gallery?",
 
-  "What services does Tesfa Chiffon provide?",
+  "What services does Akberet Collection provide?",
 
-  "I need a traditional Ethiopian wedding dress",
+  "How can I request Habesha clothing?",
 
   "How do I request a custom design?",
 ];
@@ -62,25 +67,13 @@ export default function NatiAIChat() {
     {
       role: "assistant",
 
-      content: `
+      content: `እንኳን ወደ አክበረት ኮሌክሽን በደህና መጡ።
 
-Hello 👋 I’m Tesfa AI.
+ከጋለሪያችን የተሰሩ ዲዛይኖችን ማዘዝ ወይም የሚፈልጉትን ፎቶና ዝርዝር መረጃ በመላክ ብጁ ዲዛይን ማዘዝ ይችላሉ።
 
-Your luxury fashion assistant for Tesfa Chiffon.
+Welcome to Akberet Collection. Browse our previous designs or request a custom design.
 
-I can help you with:
-
-- Chiffon dress orders
-- Custom fashion designs
-- Ethiopian traditional clothing
-- Bridal collections
-- Textile materials
-- Fashion recommendations
-- Booking consultations
-
-How can I help you today?
-
-`,
+እንዴት ልንርዳዎ?`,
     },
   ]);
 
@@ -130,7 +123,7 @@ How can I help you today?
           role: "assistant",
 
           content:
-            res.data.reply || "How can I help you with Tesfa Chiffon?",
+            res.data.reply || "How can I help you with Akberet Collection?",
         },
       ]);
     } catch (error) {
@@ -142,7 +135,7 @@ How can I help you today?
         {
           role: "assistant",
 
-          content: "Sorry, Tesfa AI is temporarily unavailable.",
+          content: "Sorry, our chat is temporarily unavailable. Please use Telegram for direct support.",
         },
       ]);
     } finally {
@@ -202,7 +195,7 @@ hover:scale-105
       >
         <img
           src={logo}
-          alt="Tesfa AI"
+          alt="Akberet Collection"
           className="
 
 h-9
@@ -227,7 +220,7 @@ sm:text-base
 
 "
         >
-          Tesfa AI
+          Chat with us
         </span>
       </button>
 
@@ -332,7 +325,7 @@ gap-3
               >
                 <img
                   src={logo}
-                  alt="Tesfa"
+                  alt="Akberet"
                   className="
 
 h-10
@@ -347,9 +340,9 @@ object-cover
                 />
 
                 <div>
-                  <p className="font-bold">Tesfa AI</p>
+                  <p className="font-bold">Akberet Collection</p>
 
-                  <p className="text-xs">Luxury Fashion Concierge</p>
+                  <p className="text-xs">Design support</p>
                 </div>
               </div>
 
@@ -382,6 +375,17 @@ p-4
 
 "
               >
+                {messages.length === 1 && (
+                  <a
+                    href="https://t.me/alpha_zu"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mb-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#229ED9] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#168ac2]"
+                  >
+                    <FaTelegramPlane aria-hidden="true" />
+                    ቀጥታ ድጋፍ በቴሌግራም · Direct support
+                  </a>
+                )}
                 {messages.map((msg, index) => (
                   <div
                     key={index}
@@ -431,7 +435,7 @@ text-gray-500
 
 "
                   >
-                    Tesfa AI is thinking...
+                    Preparing a response...
                   </div>
                 )}
 
@@ -526,7 +530,7 @@ px-3
                     onKeyDown={(e) => {
                       if (e.key === "Enter") sendMessage();
                     }}
-                    placeholder="Ask Tesfa AI..."
+                    placeholder="Ask us about designs..."
                     className="
 
 flex-1

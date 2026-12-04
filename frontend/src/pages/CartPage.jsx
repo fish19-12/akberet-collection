@@ -67,7 +67,7 @@ const CartPage = () => {
 
       number: "0993629172",
 
-      accountName: "Tesfa Chiffon",
+      accountName: "Akberet Collection",
 
       prepayment: 3000,
     },
@@ -385,7 +385,7 @@ font-bold
 "
           >
             <FaGem />
-            {translate("Tesfa Custom Order")}
+            {translate("Akberet Custom Order")}
           </div>
 
           <h1

@@ -1,4 +1,5 @@
 {
+  "name": "akberet-collection",
   "dependencies": {
     "cloudinary": "^1.41.3",
     "dotenv": "^17.4.0",

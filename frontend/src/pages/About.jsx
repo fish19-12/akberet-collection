@@ -42,7 +42,7 @@ const About = () => {
       title: translate("Premium Textile Selection"),
 
       desc: translate(
-        "We carefully select high-quality chiffon fabrics that provide elegance, comfort, softness, and a luxurious appearance.",
+        "We select quality materials to create comfortable, elegant designs with a distinctive finish.",
       ),
     },
 
@@ -72,7 +72,7 @@ const About = () => {
       title: translate("Fashion Beyond Borders"),
 
       desc: translate(
-        "Tesfa represents Ethiopian beauty and modern elegance for fashion lovers around the world.",
+        "Akberet represents Ethiopian beauty and modern elegance for fashion lovers around the world.",
       ),
     },
   ];
@@ -81,10 +81,10 @@ const About = () => {
     {
       icon: FaLeaf,
 
-      title: translate("Luxury Chiffon Fabrics"),
+      title: translate("Quality Materials"),
 
       text: translate(
-        "Premium chiffon materials selected for designers, creators, and customers who appreciate exceptional quality.",
+        "Thoughtfully selected materials for customers who appreciate quality, comfort, and distinctive design.",
       ),
     },
 
@@ -141,7 +141,7 @@ const About = () => {
           <p
             className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#f2c7d5] bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-[#c52d62] sm:text-sm"
           >
-            {translate("About Tesfa Chiffon")}
+            {translate("About Akberet Collection")}
           </p>
 
           <h1
@@ -160,7 +160,7 @@ const About = () => {
             className="mt-8 max-w-3xl text-base leading-8 text-gray-600 sm:text-lg sm:leading-9"
           >
             {translate(
-              "Tesfa Chiffon is a luxury Ethiopian fashion brand dedicated to creating elegant traditional dresses, modern fashion collections, and premium chiffon textile experiences.",
+              "Akberet Collection creates Habesha clothing, contemporary fashion, and custom designs shaped around each customer's style.",
             )}
 
             <br />
@@ -201,11 +201,11 @@ const About = () => {
             <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#f7ccda] to-[#f5dfc6]" />
             <img
               src={ceoPhoto}
-              alt="Tesfa Chiffon founder"
+              alt="Akberet Collection founder"
               className="relative h-[420px] w-full rounded-[1.75rem] object-cover shadow-xl sm:h-[520px]"
             />
             <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/30 bg-white/90 p-4 shadow-lg backdrop-blur sm:bottom-7 sm:left-7 sm:right-7 sm:p-5">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#c52d62]">Tesfa Chiffon</p>
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#c52d62]">Akberet Collection</p>
               <p className="mt-1 text-sm text-gray-600">{translate("Ethiopian heritage, thoughtfully reimagined.")}</p>
             </div>
           </Motion.div>
@@ -235,14 +235,14 @@ const About = () => {
             <h2
               className="mt-5 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl"
             >
-              {translate("Tesfa")}
+              {translate("Akberet")}
             </h2>
 
             <p
               className="mt-6 text-base leading-8 text-gray-600 sm:text-lg"
             >
               {translate(
-                "Tesfa Chiffon is led by a clear creative vision: bringing Ethiopian heritage and contemporary fashion together with confidence and care.",
+                "Akberet Collection is led by a clear creative vision: bringing Ethiopian heritage and contemporary fashion together with confidence and care.",
               )}
             </p>
 
@@ -258,7 +258,7 @@ const About = () => {
               className="mt-5 border-l-2 border-[#e8a5bb] pl-5 text-base font-medium leading-8 text-gray-700 sm:text-lg"
             >
               {translate(
-                "Tesfa's vision is to create fashion experiences where every customer feels confident, elegant, and connected to their identity.",
+                "Akberet's vision is to create fashion experiences where every customer feels confident, elegant, and connected to their identity.",
               )}
             </p>
           </Motion.div>
@@ -364,7 +364,7 @@ mb-16
                 className="text-[#c52d62]"
               >
                 {" "}
-                {translate("Tesfa Different")}
+                {translate("Akberet Different")}
               </span>
             </h2>
           </div>
@@ -470,7 +470,7 @@ font-bold
           <span
             className="block font-serif font-medium italic text-[#f4b6ca]"
           >
-            {translate("Of Tesfa Chiffon")}
+            {translate("Of Akberet Collection")}
           </span>
         </h2>
 
@@ -483,7 +483,7 @@ text-lg
 "
         >
           {translate(
-            "Discover elegant collections, custom designs, and premium chiffon fashion created with passion.",
+            "Discover a diverse range of designs, custom creations, and thoughtful craftsmanship.",
           )}
         </p>
 

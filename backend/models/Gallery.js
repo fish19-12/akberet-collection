@@ -21,7 +21,7 @@ const GallerySchema = new mongoose.Schema(
 
     description: {
       type: String,
-      default: "Luxury fashion piece crafted by Tesfa.",
+      default: "Luxury fashion piece crafted by Akberet.",
     },
 
     imageUrl: {

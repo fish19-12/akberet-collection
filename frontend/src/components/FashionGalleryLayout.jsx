@@ -28,7 +28,7 @@ CACHE SETTINGS
 =====================================================
 */
 
-const CACHE_KEY = "fiyorina-fashion-gallery-v3";
+const CACHE_KEY = "fiyorina-fashion-gallery-v4";
 
 const CACHE_TIME = 1000 * 60 * 15;
 
@@ -564,7 +564,7 @@ leading-relaxed
 "
             >
               {translate(
-                "Discover exclusive Tesfa chiffon creations, premium fashion designs and elegant luxury collections made for unforgettable moments.",
+                "Discover exclusive Akberet Collection creations, premium fashion designs and elegant luxury collections made for unforgettable moments.",
               )}
             </p>
           </motion.div>
@@ -785,7 +785,7 @@ cursor-pointer
               >
                 <img
                   src={item.imageUrl || FALLBACK_IMAGE}
-                  alt={item.title || translate("Tesfa Fashion")}
+                  alt={item.title || translate("Akberet Fashion")}
                   loading="lazy"
                   decoding="async"
                   className="
@@ -1142,7 +1142,7 @@ items-center
                 <img
                   src={photos[previewIndex].imageUrl || FALLBACK_IMAGE}
                   alt={
-                    photos[previewIndex].title || translate("Tesfa Design")
+                    photos[previewIndex].title || translate("Akberet Design")
                   }
                   className="
 
@@ -1421,7 +1421,7 @@ text-white/80
             >
               <FaCrown />
 
-              {translate("Tesfa Luxury")}
+              {translate("Akberet Luxury")}
             </div>
 
             <h2
@@ -1462,7 +1462,7 @@ mx-auto
 "
             >
               {translate(
-                "Discover premium chiffon fashion, exclusive designs and custom creations made for unforgettable moments.",
+                "Discover designs from Akberet Collection, featuring Habesha clothing, contemporary fashion, and custom creations.",
               )}
             </p>
 

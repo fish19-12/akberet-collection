@@ -14,35 +14,33 @@ const Home = () => {
 
       <Helmet>
         <title>
-          Tesfa Chiffon | Luxury Chiffon Fashion & Traditional Clothing
-          Ethiopia
+          Akberet Collection | Habesha, Contemporary & Custom Fashion
         </title>
 
         <meta
           name="description"
           content="
-          Tesfa Chiffon creates luxury chiffon dresses,
-          Ethiopian traditional clothing, custom fashion designs,
-          and premium textile materials with elegant craftsmanship.
+          Akberet Collection creates Habesha clothing, contemporary designs,
+          and custom fashion shaped around each customer's style.
           "
         />
 
         <meta
           name="keywords"
           content="
-          Tesfa Chiffon,
-          chiffon dress Ethiopia,
+          Akberet Collection,
+          Habesha clothing Ethiopia,
           luxury fashion Ethiopia,
           traditional Ethiopian clothing,
           custom made clothes Addis Ababa,
           fashion designer Ethiopia,
           premium textile materials,
-          chiffon fabric supplier,
+          custom fashion design Ethiopia,
           elegant dresses Ethiopia
           "
         />
 
-        <meta name="author" content="Tesfa Chiffon" />
+        <meta name="author" content="Akberet Collection" />
 
         <meta name="robots" content="index, follow" />
 
@@ -55,17 +53,15 @@ const Home = () => {
         <meta
           property="og:title"
           content="
-          Tesfa Chiffon | Luxury Fashion & Custom Designs Ethiopia
+          Akberet Collection | Luxury Fashion & Custom Designs Ethiopia
           "
         />
 
         <meta
           property="og:description"
           content="
-          Discover premium chiffon clothing,
-          traditional fashion,
-          custom designer outfits,
-          and quality textile materials from Tesfa Chiffon.
+          Discover Habesha clothing, contemporary designs, and custom fashion
+          created by Akberet Collection.
           "
         />
 
@@ -78,7 +74,7 @@ const Home = () => {
 
         <meta property="og:type" content="website" />
 
-        <meta property="og:site_name" content="Tesfa Chiffon" />
+        <meta property="og:site_name" content="Akberet Collection" />
 
         {/* ================= TWITTER ================= */}
 
@@ -87,17 +83,14 @@ const Home = () => {
         <meta
           name="twitter:title"
           content="
-          Tesfa Chiffon | Premium Fashion Ethiopia
+          Akberet Collection | Premium Fashion Ethiopia
           "
         />
 
         <meta
           name="twitter:description"
           content="
-          Luxury chiffon fashion,
-          traditional clothing,
-          custom designs,
-          and custom-made fashion.
+          Habesha clothing, contemporary fashion, and custom designs by Akberet Collection.
           "
         />
 
@@ -116,7 +109,7 @@ const Home = () => {
 
           "@type":"ClothingStore",
 
-          "name":"Tesfa Chiffon",
+          "name":"Akberet Collection",
 
           "url":"https://fiyorinachiffon.com/",
 
@@ -125,32 +118,13 @@ const Home = () => {
 
 
           "description":
-          "Luxury chiffon clothing brand specializing in traditional Ethiopian fashion, custom designs, and premium textile materials.",
+          "Fashion design studio creating Habesha clothing, contemporary styles, and custom designs.",
 
 
           "founder":
           {
             "@type":"Person",
-            "name":"Tesfa Chiffon"
-          },
-
-
-          "telephone":
-          "+251993629172",
-
-
-          "address":
-          {
-            "@type":"PostalAddress",
-
-            "streetAddress":
-            "22 Dria Mall, 1st Floor, Shop No. 101",
-
-            "addressLocality":
-            "Addis Ababa",
-
-            "addressCountry":
-            "Ethiopia"
+            "name":"Akberet Collection"
           },
 
 

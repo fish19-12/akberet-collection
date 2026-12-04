@@ -77,7 +77,7 @@ exports.createOrder = async (req, res) => {
     res.status(201).json({
       success: true,
 
-      message: "Tesfa Chiffon order received",
+      message: "Akberet Collection order received",
 
       order,
     });
@@ -87,7 +87,7 @@ exports.createOrder = async (req, res) => {
     setImmediate(async () => {
       try {
         await transporter.sendMail({
-          from: `"Tesfa Chiffon" <${process.env.EMAIL_USER}>`,
+          from: `"Akberet Collection" <${process.env.EMAIL_USER}>`,
 
           to: process.env.ADMIN_EMAIL,
 
@@ -96,7 +96,7 @@ exports.createOrder = async (req, res) => {
           html: `
 
 <h1>
-💎 New Tesfa Chiffon Order
+💎 New Akberet Collection Order
 </h1>
 
 

@@ -20,7 +20,7 @@ Important rules:
 2. Do not explain anything.
 3. Do not add quotation marks.
 4. Keep company names unchanged.
-5. Keep Tesfa Chiffon exactly as it is.
+5. Keep Akberet Collection exactly as it is.
 6. Keep emojis unchanged.
 7. Keep formatting.
 

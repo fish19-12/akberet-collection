@@ -12,11 +12,8 @@ import {
   FaInfoCircle,
   FaTimes,
   FaShoppingBag,
-  FaPhoneAlt,
   FaGem,
 } from "react-icons/fa";
-
-import { GiDress } from "react-icons/gi";
 
 import { useLanguage } from "../context/LanguageContext.jsx";
 
@@ -60,12 +57,7 @@ const Navbar = () => {
     },
 
     {
-      name: "Collections",
-      path: "/tutorial",
-    },
-
-    {
-      name: "Gallery",
+      name: "Our Designs",
       path: "/gallery",
     },
 
@@ -84,10 +76,6 @@ const Navbar = () => {
       path: "/services",
     },
 
-    {
-      name: "Contact",
-      path: "/contact",
-    },
   ];
 
   // ================= MOBILE LINKS =================
@@ -100,15 +88,9 @@ const Navbar = () => {
     },
 
     {
-      name: "Collections",
+      name: "Our Designs",
       path: "/gallery",
       icon: <FaImages />,
-    },
-
-    {
-      name: "Services",
-      path: "/services",
-      icon: <FaGem />,
     },
 
     {
@@ -121,18 +103,6 @@ const Navbar = () => {
       name: "About",
       path: "/about",
       icon: <FaInfoCircle />,
-    },
-
-    {
-      name: "Gallery",
-      path: "/gallery",
-      icon: <FaImages />,
-    },
-
-    {
-      name: "Contact",
-      path: "/contact",
-      icon: <FaPhoneAlt />,
     },
   ];
 
@@ -288,7 +258,7 @@ group
             >
               <img
                 src={logo}
-                alt="Tesfa Chiffon"
+                alt="Akberet Collection"
                 className="
 
 h-14
@@ -328,7 +298,7 @@ text-gray-900
 
 "
                 >
-                  TESFA
+                  AKBERET
                 </h1>
 
                 <p
@@ -344,7 +314,7 @@ text-[#FF2D6F]
 
 "
                 >
-                  CHIFFON
+                  COLLECTION
                 </p>
               </div>
             </Link>
@@ -644,7 +614,7 @@ gap-3
           >
             <img
               src={logo}
-              alt="Tesfa"
+              alt="Akberet"
               className="
 
 h-11
@@ -676,7 +646,7 @@ text-gray-900
 
 "
               >
-                TESFA
+                AKBERET
               </h2>
 
               <p
@@ -692,7 +662,7 @@ text-[#FF2D6F]
 
 "
               >
-                CHIFFON
+                COLLECTION
               </p>
             </div>
           </Link>

@@ -646,7 +646,7 @@ overflow-hidden
               >
                 <img
                   src={review.photoUrl || DEFAULT_IMAGE}
-                  alt={review.name || "Tesfa Fashion"}
+                  alt={review.name || "Akberet Fashion"}
                   loading="lazy"
                   decoding="async"
                   className="
@@ -1120,7 +1120,7 @@ font-bold
 text-white/80
 "
           >
-            {translate("Tesfa Luxury Fashion")}
+            {translate("Akberet Luxury Fashion")}
           </p>
 
           <h2
@@ -1149,7 +1149,7 @@ leading-relaxed
 "
           >
             {translate(
-              "Join our luxury fashion community with custom designs, premium chiffon collections, and unforgettable elegance.",
+              "Join our fashion community with custom designs and thoughtful craftsmanship.",
             )}
           </p>
 
