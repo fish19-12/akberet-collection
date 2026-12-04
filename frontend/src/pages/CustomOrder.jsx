@@ -9,10 +9,17 @@ import {
   FaUpload,
 } from "react-icons/fa";
 import customImg from "../assets/custom1.jpg";
+import { useLanguage } from "../context/LanguageContext.jsx";
+import enTranslations from "../translations/en.json";
+import amTranslations from "../translations/am.json";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const CustomOrder = () => {
+  const { language } = useLanguage();
+  const translations = language === "AM" ? amTranslations : enTranslations;
+  const translate = (text) => translations[text] || text;
+
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
@@ -28,12 +35,12 @@ const CustomOrder = () => {
     setSuccess("");
 
     if (!photo || !["image/jpeg", "image/png", "image/webp"].includes(photo.type)) {
-      setError("Please upload a JPG, PNG, or WebP inspiration photo.");
+      setError(translate("Please upload a JPG, PNG, or WebP inspiration photo."));
       return;
     }
 
     if (photo.size > 3 * 1024 * 1024) {
-      setError("Please choose an image smaller than 3 MB.");
+      setError(translate("Please choose an image smaller than 3 MB."));
       return;
     }
 
@@ -47,7 +54,11 @@ const CustomOrder = () => {
     try {
       setLoading(true);
       await axios.post(`${API_URL}/api/custom-design-requests`, formData);
-      setSuccess("Your custom order request has been received. We will contact you soon.");
+      setSuccess(
+        translate(
+          "Your custom order request has been received. We will contact you soon.",
+        ),
+      );
       setName("");
       setPhone("");
       setAddress("");
@@ -56,8 +67,10 @@ const CustomOrder = () => {
       event.target.reset();
     } catch (requestError) {
       setError(
-        requestError.response?.data?.message ||
-          "We could not submit your request. Please try again.",
+        translate(
+          requestError.response?.data?.message ||
+            "We could not submit your request. Please try again.",
+        ),
       );
     } finally {
       setLoading(false);
@@ -65,25 +78,26 @@ const CustomOrder = () => {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#fff7f9] via-white to-[#ffe8ef] px-5 pb-20 pt-32 sm:px-8">
+    <main className="min-h-screen bg-gradient-to-br from-[#fff7f9] via-white to-[#ffe8ef] px-5 pb-20 pt-6 sm:px-8 md:pt-32">
       <section className="mx-auto max-w-6xl">
         <Link
           to="/gallery"
           className="inline-flex items-center gap-2 text-sm font-semibold text-[#a92353] transition hover:gap-3"
         >
-          <FaArrowLeft aria-hidden="true" /> Back to Our Designs
+          <FaArrowLeft aria-hidden="true" /> {translate("Back to Our Designs")}
         </Link>
 
-        <header className="mx-auto mt-8 max-w-3xl text-center">
+        <header className="mx-auto mt-5 max-w-3xl text-center md:mt-8">
           <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#c52d62] shadow-sm">
-            <FaPalette aria-hidden="true" /> Designed around you
+            <FaPalette aria-hidden="true" /> {translate("Designed around you")}
           </span>
           <h1 className="mt-5 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
-            Request a Custom Design
+            {translate("Request a Custom Design")}
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-gray-600">
-            Share your inspiration and preferences. Our designer will review
-            your request and contact you to discuss the next steps.
+            {translate(
+              "Share your inspiration and preferences. Our designer will review your request and contact you to discuss the next steps.",
+            )}
           </p>
         </header>
 
@@ -91,7 +105,7 @@ const CustomOrder = () => {
           <aside className="relative min-h-64 overflow-hidden bg-[#24151d] lg:min-h-full">
             <img
               src={customImg}
-              alt="A previous Akberet Collection design"
+              alt={translate("A previous Akberet Collection design")}
               className="absolute inset-0 h-full w-full object-cover opacity-75"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10" />
@@ -100,11 +114,12 @@ const CustomOrder = () => {
                 Akberet Collection
               </p>
               <h2 className="mt-3 text-2xl font-bold leading-snug sm:text-3xl">
-                Your idea, thoughtfully brought to life.
+                {translate("Your idea, thoughtfully brought to life.")}
               </h2>
               <p className="mt-3 text-sm leading-6 text-white/85">
-                Add your contact and delivery details so we can follow up about
-                your design.
+                {translate(
+                  "Add your contact and delivery details so we can follow up about your design.",
+                )}
               </p>
             </div>
           </aside>
@@ -115,7 +130,7 @@ const CustomOrder = () => {
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="grid gap-2 text-sm font-semibold text-gray-700">
-                Your name
+                {translate("Your name")}
                 <input
                   type="text"
                   name="name"
@@ -129,7 +144,7 @@ const CustomOrder = () => {
               </label>
 
               <label className="grid gap-2 text-sm font-semibold text-gray-700">
-                Phone number
+                {translate("Phone number")}
                 <input
                   type="tel"
                   name="phone"
@@ -144,7 +159,7 @@ const CustomOrder = () => {
             </div>
 
             <label className="grid gap-2 text-sm font-semibold text-gray-700">
-              Delivery address
+              {translate("Delivery address")}
               <input
                 type="text"
                 name="address"
@@ -153,13 +168,15 @@ const CustomOrder = () => {
                 maxLength={300}
                 autoComplete="street-address"
                 required
-                placeholder="Area, city, and any helpful delivery details"
+                placeholder={translate(
+                  "Area, city, and any helpful delivery details",
+                )}
                 className="rounded-xl border border-gray-200 px-4 py-3 font-normal outline-none transition focus:border-[#c52d62] focus:ring-2 focus:ring-pink-100"
               />
             </label>
 
             <label className="grid gap-2 text-sm font-semibold text-gray-700">
-              Tell us about your design
+              {translate("Tell us about your design")}
               <textarea
                 name="details"
                 value={details}
@@ -167,21 +184,23 @@ const CustomOrder = () => {
                 maxLength={2000}
                 rows={5}
                 required
-                placeholder="Describe the style, colors, fit, fabric, or other details you have in mind."
+                placeholder={translate(
+                  "Describe the style, colors, fit, fabric, or other details you have in mind.",
+                )}
                 className="resize-y rounded-xl border border-gray-200 px-4 py-3 font-normal outline-none transition focus:border-[#c52d62] focus:ring-2 focus:ring-pink-100"
               />
             </label>
 
             <label className="grid gap-2 text-sm font-semibold text-gray-700">
-              Inspiration photo
+              {translate("Inspiration photo")}
               <span className="flex items-center gap-3 rounded-xl border border-dashed border-gray-300 bg-gray-50 px-4 py-4 font-normal text-gray-600 transition hover:border-[#c52d62]">
                 <FaUpload aria-hidden="true" className="shrink-0 text-[#c52d62]" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-medium">
-                    Choose a photo
+                    {translate("Choose a photo")}
                   </span>
                   <span className="mt-1 block text-xs text-gray-500">
-                    JPG, PNG, or WebP · Up to 3 MB
+                    {translate("JPG, PNG, or WebP · Up to 3 MB")}
                   </span>
                 </span>
                 <input
@@ -198,8 +217,9 @@ const CustomOrder = () => {
             </label>
 
             <p className="text-xs leading-5 text-gray-500">
-              Custom design requests are submitted through this website.
-              Telegram is available for chat support only.
+              {translate(
+                "Custom design requests are submitted through this website. Telegram is available for chat support only.",
+              )}
             </p>
 
             {error && (
@@ -222,7 +242,9 @@ const CustomOrder = () => {
               disabled={loading}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c52d62] px-6 py-3.5 font-semibold text-white transition hover:bg-[#a92353] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {loading ? "Submitting request..." : "Submit custom order"}
+              {loading
+                ? translate("Submitting request...")
+                : translate("Submit custom order")}
               {!loading && <FaArrowRight aria-hidden="true" />}
             </button>
           </form>

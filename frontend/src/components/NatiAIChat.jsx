@@ -69,11 +69,11 @@ export default function NatiAIChat() {
 
       content: `እንኳን ወደ አክበረት ኮሌክሽን በደህና መጡ።
 
-ከጋለሪያችን የተሰሩ ዲዛይኖችን ማዘዝ ወይም የሚፈልጉትን ፎቶና ዝርዝር መረጃ በመላክ ብጁ ዲዛይን ማዘዝ ይችላሉ።
+ከጋለሪያችን የተሰሩ ዲዛይኖችን ማዘዝ ወይም የሚፈልጉትን ፎቶና ዝርዝር መረጃ በመላክ የራስዎትን ዲዛይን ማዘዝ ይችላሉ።
 
 Welcome to Akberet Collection. Browse our previous designs or choose Custom Order in the home hero or Request custom design on Our Designs. Telegram is for direct chat support only.
 
-ብጁ ዲዛይን ለመጠየቅ በመነሻ ገጹ ያለውን Custom Order ወይም በOur Designs ያለውን Request custom design ይጫኑ። ቴሌግራም ለቀጥታ ውይይት ብቻ ነው።
+የራስዎትን ዲዛይን ለመጠየቅ በመነሻ ገጹ ያለውን Custom Order ወይም በOur Designs ያለውን Request custom design ይጫኑ። ቴሌግራም ለቀጥታ ውይይት ብቻ ነው።
 
 እንዴት ልንርዳዎ?`,
     },
