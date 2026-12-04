@@ -3,7 +3,7 @@ import { createContext, useContext, useState } from "react";
 const LanguageContext = createContext(null);
 
 export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState("EN");
+  const [language, setLanguage] = useState("AM");
 
   return (
     <LanguageContext.Provider
