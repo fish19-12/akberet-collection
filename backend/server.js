@@ -76,6 +76,13 @@ const orderRoutes = require("./routes/orderRoutes");
 
 app.use("/api/orders", orderRoutes);
 
+/* CUSTOM DESIGN REQUESTS */
+
+app.use(
+  "/api/custom-design-requests",
+  require("./routes/customDesignRequestRoutes"),
+);
+
 /* UNAVAILABLE SLOTS */
 
 app.use(

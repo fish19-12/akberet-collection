@@ -1,4 +1,4 @@
-import { FaTelegramPlane } from "react-icons/fa";
+import { FaPhone, FaTelegramPlane } from "react-icons/fa";
 
 const Contact = () => (
   <main className="flex min-h-[75vh] items-center justify-center bg-gradient-to-br from-[#fff7f9] via-white to-[#fff1e8] px-5 py-20">
@@ -7,22 +7,25 @@ const Contact = () => (
         Akberet Collection
       </p>
       <h1 className="mt-5 text-3xl font-bold leading-relaxed text-gray-900 sm:text-5xl">
-        እንኳን ወደ አክበረት ኮሌክሽን በደህና መጡ
+        Welcome to Akberet Collection
       </h1>
       <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-gray-600">
-        የቀድሞ ዲዛይኖቻችንን ይመልከቱ። ብጁ ዲዛይን ለማዘዝ የሚፈልጉትን የልብስ ፎቶ እና የዲዛይን መረጃ በቴሌግራም ይላኩልን።
+        For custom designs, choose Request custom design on Our Designs or
+        Custom Order in the home hero. Telegram is for direct chat support only.
       </p>
-      <p className="mt-3 text-sm leading-6 text-gray-500">
-        Browse our previous designs, or order a custom creation by sending your
-        inspiration photo and design details through Telegram.
-      </p>
+      <a
+        href="tel:0980397754"
+        className="mt-8 inline-flex items-center justify-center gap-3 rounded-full bg-[#c52d62] px-7 py-4 font-semibold text-white shadow-lg transition hover:bg-[#a92353]"
+      >
+        <FaPhone aria-hidden="true" /> Call 0980397754
+      </a>
       <a
         href="https://t.me/alpha_zu"
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-8 inline-flex items-center justify-center gap-3 rounded-full bg-[#229ED9] px-7 py-4 font-semibold text-white shadow-lg transition hover:bg-[#168ac2]"
+        className="mt-4 inline-flex items-center justify-center gap-3 rounded-full bg-[#229ED9] px-7 py-4 font-semibold text-white shadow-lg transition hover:bg-[#168ac2]"
       >
-        <FaTelegramPlane aria-hidden="true" /> በቴሌግራም ያግኙን · Contact on Telegram
+        <FaTelegramPlane aria-hidden="true" /> Chat support on Telegram
       </a>
     </section>
   </main>

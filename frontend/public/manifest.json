@@ -1,0 +1,16 @@
+{
+  "name": "Akberet Collection",
+  "short_name": "Akberet",
+  "description": "Habesha, contemporary, and custom fashion by Akberet Collection.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff5f8",
+  "theme_color": "#fff5f8",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "1080x1080",
+      "type": "image/png"
+    }
+  ]
+}

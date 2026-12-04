@@ -11,7 +11,7 @@ const GallerySchema = new mongoose.Schema(
     category: {
       type: String,
       required: true,
-      enum: ["Bridal", "Chiffon", "Modern", "Textile", "Traditional"],
+      enum: ["Modern", "Textile", "Traditional", "Custom"],
     },
 
     price: {

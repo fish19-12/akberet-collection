@@ -91,7 +91,7 @@ exports.createOrder = async (req, res) => {
 
           to: process.env.ADMIN_EMAIL,
 
-          subject: `💎 New Bridal Order - ${order.customer.name}`,
+          subject: `💎 New Custom Fashion Order - ${order.customer.name}`,
 
           html: `
 

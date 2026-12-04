@@ -3,6 +3,7 @@ import {
   Routes,
   Route,
   useLocation,
+  Navigate,
 } from "react-router-dom";
 
 import { useEffect } from "react";
@@ -20,14 +21,11 @@ import Gallery from "./pages/Gallery";
 import Reviews from "./pages/Reviews";
 import Booking from "./pages/Booking";
 import Contact from "./pages/Contact";
+import CustomOrder from "./pages/CustomOrder";
 
 import CartPage from "./pages/CartPage";
 import OrderSuccess from "./pages/OrderSuccess";
 
-/* ================= GALLERY CATEGORY PAGES ================= */
-
-import ChiffonGallery from "./pages/gallery/ChiffonGallery";
-import ModernGallery from "./pages/gallery/ModernGallery";
 import AllDesignsGallery from "./pages/gallery/AllDesignsGallery";
 
 /* ================= SCROLL TO TOP ================= */
@@ -79,17 +77,23 @@ min-h-screen
 
             <Route path="/gallery/all" element={<AllDesignsGallery />} />
 
+            <Route path="/custom-order" element={<CustomOrder />} />
+
             <Route path="/reviews" element={<Reviews />} />
 
             <Route path="/booking" element={<Booking />} />
 
             <Route path="/contact" element={<Contact />} />
 
-            {/* ================= AKBERET GALLERY CATEGORY ROUTES ================= */}
+            <Route
+              path="/gallery/chiffon"
+              element={<Navigate to="/gallery/all" replace />}
+            />
 
-            <Route path="/gallery/chiffon" element={<ChiffonGallery />} />
-
-            <Route path="/gallery/modern" element={<ModernGallery />} />
+            <Route
+              path="/gallery/modern"
+              element={<Navigate to="/gallery/all" replace />}
+            />
 
             {/* CART */}
 

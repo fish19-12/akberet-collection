@@ -124,7 +124,8 @@ const Home = () => {
           "founder":
           {
             "@type":"Person",
-            "name":"Akberet Collection"
+            "name":"Akberet",
+            "jobTitle":"Founder, CEO, and Fashion Designer"
           },
 
 

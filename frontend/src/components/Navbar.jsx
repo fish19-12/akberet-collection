@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState, useCallback } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 
 import logo from "../assets/logo.jpg";
 
@@ -12,8 +12,8 @@ import {
   FaInfoCircle,
   FaTimes,
   FaShoppingBag,
-  FaGem,
 } from "react-icons/fa";
+import { GiDress } from "react-icons/gi";
 
 import { useLanguage } from "../context/LanguageContext.jsx";
 
@@ -163,12 +163,6 @@ const Navbar = () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
-
-  // ================= CLOSE MOBILE =================
-
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname]);
 
   // ================= BODY LOCK =================
 
@@ -362,7 +356,7 @@ ${active ? "text-[#FF2D6F]" : "text-gray-900 hover:text-[#FF2D6F]"}
                     {link.translated}
 
                     {active && (
-                      <motion.span
+                      <Motion.span
                         layoutId="active-link"
                         className="
 
@@ -426,7 +420,7 @@ shadow
 
               <AnimatePresence>
                 {languageOpen && (
-                  <motion.div
+                  <Motion.div
                     initial={{
                       opacity: 0,
                       y: -10,
@@ -510,7 +504,7 @@ hover:bg-pink-50
                     >
                       🇪🇹 አማርኛ
                     </button>
-                  </motion.div>
+                  </Motion.div>
                 )}
               </AnimatePresence>
             </div>
@@ -721,7 +715,7 @@ shadow-md
 
               <AnimatePresence>
                 {languageOpen && (
-                  <motion.div
+                  <Motion.div
                     initial={{
                       opacity: 0,
 
@@ -814,7 +808,7 @@ hover:bg-pink-50
                     >
                       🇪🇹 አማርኛ
                     </button>
-                  </motion.div>
+                  </Motion.div>
                 )}
               </AnimatePresence>
             </div>
@@ -847,7 +841,7 @@ shadow-lg
 
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div
+          <Motion.div
             initial={{
               opacity: 0,
 
@@ -906,7 +900,7 @@ gap-4
                 const active = location.pathname === link.path;
 
                 return (
-                  <motion.div
+                  <Motion.div
                     key={link.path}
                     initial={{
                       opacity: 0,
@@ -924,6 +918,7 @@ gap-4
                   >
                     <Link
                       to={link.path}
+                      onClick={() => setMobileMenuOpen(false)}
                       className={`
 
 flex
@@ -982,7 +977,7 @@ bg-white
                         />
                       )}
                     </Link>
-                  </motion.div>
+                  </Motion.div>
                 );
               })}
 
@@ -990,6 +985,7 @@ bg-white
 
               <Link
                 to="/booking"
+                onClick={() => setMobileMenuOpen(false)}
                 className="
 
 mt-4
@@ -1025,7 +1021,7 @@ shadow-lg
                 {bookingText}
               </Link>
             </div>
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
 

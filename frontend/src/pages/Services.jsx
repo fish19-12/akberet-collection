@@ -19,7 +19,7 @@ import {
 
 /* ================= IMAGES ================= */
 
-import chiffonImg from "../assets/chiffon.jpg";
+import traditionalImg from "../assets/traditional.jpg";
 import customImg from "../assets/custom.jpg";
 
 const translations = {
@@ -40,7 +40,7 @@ const services = [
     description:
       "Explore Habesha clothing and cultural designs made with care and attention to detail.",
 
-    image: chiffonImg,
+    image: traditionalImg,
 
     icon: <FaGem />,
 

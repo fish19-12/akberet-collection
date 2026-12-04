@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import {
   FaPaperPlane,
   FaTimes,
@@ -71,7 +71,9 @@ export default function NatiAIChat() {
 
 ከጋለሪያችን የተሰሩ ዲዛይኖችን ማዘዝ ወይም የሚፈልጉትን ፎቶና ዝርዝር መረጃ በመላክ ብጁ ዲዛይን ማዘዝ ይችላሉ።
 
-Welcome to Akberet Collection. Browse our previous designs or request a custom design.
+Welcome to Akberet Collection. Browse our previous designs or choose Custom Order in the home hero or Request custom design on Our Designs. Telegram is for direct chat support only.
+
+ብጁ ዲዛይን ለመጠየቅ በመነሻ ገጹ ያለውን Custom Order ወይም በOur Designs ያለውን Request custom design ይጫኑ። ቴሌግራም ለቀጥታ ውይይት ብቻ ነው።
 
 እንዴት ልንርዳዎ?`,
     },
@@ -226,7 +228,7 @@ sm:text-base
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <Motion.div
             initial={{
               opacity: 0,
 
@@ -375,17 +377,15 @@ p-4
 
 "
               >
-                {messages.length === 1 && (
-                  <a
-                    href="https://t.me/alpha_zu"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mb-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#229ED9] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#168ac2]"
-                  >
-                    <FaTelegramPlane aria-hidden="true" />
-                    ቀጥታ ድጋፍ በቴሌግራም · Direct support
-                  </a>
-                )}
+                <a
+                  href="https://t.me/alpha_zu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#229ED9] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#168ac2]"
+                >
+                  <FaTelegramPlane aria-hidden="true" />
+                  ቀጥታ ድጋፍ በቴሌግራም · Direct support
+                </a>
                 {messages.map((msg, index) => (
                   <div
                     key={index}
@@ -570,7 +570,7 @@ disabled:opacity-50
                 </div>
               </div>
             </div>
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
     </>

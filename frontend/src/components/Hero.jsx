@@ -217,6 +217,7 @@ leading-relaxed
             className="
 mt-7
 flex
+flex-wrap
 gap-3
 "
           >
@@ -240,6 +241,31 @@ transition
             >
               {translate("Explore")}
 
+              <FaArrowRight />
+            </Link>
+            <Link
+              to="/custom-order"
+              className="
+flex
+items-center
+gap-2
+px-7
+py-3
+rounded-full
+border
+border-white/70
+bg-white/10
+backdrop-blur-sm
+text-white
+font-bold
+text-sm
+shadow-xl
+hover:bg-white
+hover:text-[#c52d62]
+transition
+"
+            >
+              {translate("Custom Order")}
               <FaArrowRight />
             </Link>
           </div>
