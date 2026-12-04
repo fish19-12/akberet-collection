@@ -477,5 +477,11 @@
   "Please provide your name, phone number, delivery address, design details, and a reference photo.": "እባክዎ ስምዎን፣ ስልክ ቁጥርዎን፣ የማድረሻ አድራሻዎን፣ የዲዛይን ዝርዝሮችን እና የማጣቀሻ ምስል ያቅርቡ።",
   "We could not save your request. Please try again.": "ጥያቄዎን ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
   "Submitting request...": "ጥያቄው በመላክ ላይ...",
-  "Submit custom order": "የራስዎትን ዲዛይን ይላኩ"
+  "Submit custom order": "የራስዎትን ዲዛይን ይላኩ",
+  "Request received": "ጥያቄዎ ደርሶናል",
+  "Thank you": "እናመሰግናለን",
+  "Your design request has been received.": "የራስዎትን ዲዛይን ጥያቄ ተቀብለናል።",
+  "We will call you to confirm your details and explain the next steps.": "ዝርዝሮቹን ለማረጋገጥ እና ቀጣይ ሂደቱን ለማብራራት በስልክ እናገኝዎታለን።",
+  "Continue browsing designs": "ዲዛይኖችን ይመልከቱ",
+  "Return to home": "ወደ መነሻ ገጽ ይመለሱ"
 }

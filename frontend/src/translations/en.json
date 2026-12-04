@@ -446,5 +446,11 @@
   "Please provide your name, phone number, delivery address, design details, and a reference photo.": "Please provide your name, phone number, delivery address, design details, and a reference photo.",
   "We could not save your request. Please try again.": "We could not save your request. Please try again.",
   "Submitting request...": "Submitting request...",
-  "Submit custom order": "Submit custom order"
+  "Submit custom order": "Submit custom order",
+  "Request received": "Request received",
+  "Thank you": "Thank you",
+  "Your design request has been received.": "Your design request has been received.",
+  "We will call you to confirm your details and explain the next steps.": "We will call you to confirm your details and explain the next steps.",
+  "Continue browsing designs": "Continue browsing designs",
+  "Return to home": "Return to home"
 }
