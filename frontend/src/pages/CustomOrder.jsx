@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import {
@@ -29,6 +29,12 @@ const CustomOrder = () => {
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [submittedName, setSubmittedName] = useState("");
+
+  useEffect(() => {
+    if (submitted) {
+      window.scrollTo(0, 0);
+    }
+  }, [submitted]);
 
   const submitCustomOrder = async (event) => {
     event.preventDefault();
@@ -77,15 +83,23 @@ const CustomOrder = () => {
   if (submitted) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#fff7f9] via-white to-[#ffe8ef] px-5 py-20">
-        <section className="w-full max-w-2xl rounded-[2rem] border border-pink-100 bg-white p-8 text-center shadow-xl sm:p-14">
+        <section
+          aria-labelledby="custom-order-success-title"
+          aria-live="polite"
+          className="w-full max-w-2xl rounded-[2rem] border border-pink-100 bg-white p-8 text-center shadow-xl sm:p-14"
+        >
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-50 text-5xl text-green-600">
             <FaCheckCircle aria-hidden="true" />
           </div>
           <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-[#c52d62]">
             🎉 {translate("Request received")}
           </p>
-          <h1 className="mt-4 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
-            {translate("Thank you")}, {submittedName}!
+          <h1
+            id="custom-order-success-title"
+            className="mt-4 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl"
+          >
+            {translate("Thank you")}
+            {language === "AM" ? "፣" : ","} {submittedName}!
           </h1>
           <h2 className="mt-4 text-lg font-semibold text-gray-800 sm:text-xl">
             {translate("Your design request has been received.")}
