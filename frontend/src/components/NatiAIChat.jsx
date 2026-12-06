@@ -7,7 +7,6 @@ import {
   FaTimes,
   FaMagic,
   FaTelegramPlane,
-  FaPhone,
 } from "react-icons/fa";
 
 import axios from "axios";
@@ -75,7 +74,7 @@ export default function NatiAIChat() {
 
 ዓለም አቀፍ ትዕዛዞች እንቀበላለን፤ ወደ ዱባይ፣ ሳውዲ አረቢያ፣ አሜሪካ እና ሌሎች መዳረሻዎች ማድረስ አለ። የማድረሻ ዋጋና ጊዜ እንደ መዳረሻው ስለሚለያይ ያረጋግጡ።
 
-ስልክ: 0980397754 · የቴሌግራም ድጋፍ: @alpha_zu (ትዕዛዝ ለመላክ ሳይሆን ለውይይት ብቻ)።`
+የቴሌግራም ድጋፍ: @alpha_zu (ትዕዛዝ ለመላክ ሳይሆን ለውይይት ብቻ)።`
     : `Welcome to Akberet Collection. Akberet is the founder and fashion designer behind the brand, creating Habesha, cultural, contemporary, and custom designs. The About page lists 420K+ TikTok followers.
 
 How to order:
@@ -85,7 +84,7 @@ How to order:
 
 Worldwide orders are accepted, with delivery to Dubai, Saudi Arabia, the United States, and other destinations. Confirm destination availability, delivery fees, and timing with the team.
 
-Phone: 0980397754 · Telegram support: @alpha_zu (chat support only, not for submitting orders).`;
+Telegram support: @alpha_zu (chat support only, not for submitting orders).`;
 
   const [open, setOpen] = useState(false);
 
@@ -159,7 +158,7 @@ Phone: 0980397754 · Telegram support: @alpha_zu (chat support only, not for sub
               : "How can I help you with Akberet Collection?"),
         },
       ]);
-    } catch (error) {
+    } catch {
       setMessages((prev) => [
         ...prev,
 
@@ -167,8 +166,8 @@ Phone: 0980397754 · Telegram support: @alpha_zu (chat support only, not for sub
           role: "assistant",
 
           content: amharic
-            ? "ይቅርታ፣ የውይይት አገልግሎቱ ለጊዜው አይገኝም። በ0980397754 ይደውሉ ወይም በቴሌግራም ለቀጥታ ድጋፍ ያግኙን።"
-            : "Sorry, chat is temporarily unavailable. Call 0980397754 or contact us on Telegram for direct support.",
+            ? "ይቅርታ፣ የውይይት አገልግሎቱ ለጊዜው አይገኝም። በቴሌግራም ለቀጥታ ድጋፍ ያግኙን።"
+            : "Sorry, chat is temporarily unavailable. Contact us on Telegram for direct support.",
         },
       ]);
     } finally {
@@ -181,80 +180,26 @@ Phone: 0980397754 · Telegram support: @alpha_zu (chat support only, not for sub
       {/* FLOATING AI BUTTON */}
 
       <button
-        onClick={() => setOpen(!open)}
-        className="
-
-fixed
-
-bottom-[95px]
-
-sm:bottom-6
-
-right-4
-
-sm:right-5
-
-z-[9999]
-
-flex
-
-items-center
-
-gap-3
-
-rounded-full
-
-bg-gradient-to-r
-
-from-[#FF2D6F]
-
-to-[#F59E0B]
-
-px-4
-
-sm:px-5
-
-py-3
-
-text-white
-
-shadow-2xl
-
-transition
-
-hover:scale-105
-
-"
+        type="button"
+        onClick={() => setOpen((currentOpen) => !currentOpen)}
+        aria-label={open ? "Close chat" : "Chat"}
+        aria-expanded={open}
+        className={`fixed bottom-[95px] right-4 z-[9999] flex items-center justify-center rounded-full bg-gradient-to-r from-[#FF2D6F] to-[#F59E0B] text-white shadow-2xl transition hover:scale-105 sm:bottom-6 sm:right-5 ${
+          open ? "h-12 w-12 p-0" : "gap-3 px-4 py-3 sm:px-5"
+        }`}
       >
-        <img
-          src={logo}
-          alt="Akberet Collection"
-          className="
-
-h-9
-
-w-9
-
-rounded-full
-
-object-cover
-
-"
-        />
-
-        <span
-          className="
-
-font-bold
-
-text-sm
-
-sm:text-base
-
-"
-        >
-          {amharic ? "ያነጋግሩን" : "Chat with us"}
-        </span>
+        {open ? (
+          <FaTimes aria-hidden="true" className="text-xl" />
+        ) : (
+          <>
+            <img
+              src={logo}
+              alt=""
+              className="h-9 w-9 rounded-full object-cover"
+            />
+            <span className="text-sm font-bold sm:text-base">Chat</span>
+          </>
+        )}
       </button>
 
       <AnimatePresence>
@@ -381,8 +326,13 @@ object-cover
                 </div>
               </div>
 
-              <button onClick={() => setOpen(false)}>
-                <FaTimes />
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label={amharic ? "ውይይቱን ዝጋ" : "Close chat"}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-lg text-white transition hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <FaTimes aria-hidden="true" />
               </button>
             </div>
 
@@ -420,13 +370,6 @@ p-4
                   {amharic
                     ? "ቀጥታ ድጋፍ በቴሌግራም"
                     : "Chat with us on Telegram"}
-                </a>
-                <a
-                  href="tel:0980397754"
-                  className="mb-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-pink-100 bg-white px-4 py-2.5 text-sm font-semibold text-[#a92353] transition hover:bg-pink-50"
-                >
-                  <FaPhone aria-hidden="true" />
-                  {amharic ? "ይደውሉ: 0980397754" : "Call 0980397754"}
                 </a>
                 <div className="mb-4 grid grid-cols-3 gap-2">
                   {[

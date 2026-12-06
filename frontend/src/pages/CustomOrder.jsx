@@ -146,7 +146,7 @@ const CustomOrder = () => {
   }
 
   return (
-    <main className="relative isolate min-h-screen overflow-hidden bg-gradient-to-br from-[#fff7f9] via-white to-[#ffe8ef] px-4 pb-20 pt-6 sm:px-8 md:pt-32">
+    <main className="relative isolate min-h-screen overflow-hidden bg-gradient-to-br from-[#fff7f9] via-white to-[#ffe8ef] px-4 pb-20 pt-3 sm:px-8 sm:pt-6 md:pt-32">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 top-32 -z-10 h-80 w-80 rounded-full bg-pink-200/30 blur-3xl"
@@ -154,41 +154,41 @@ const CustomOrder = () => {
       <section className="mx-auto max-w-6xl">
         <Link
           to="/gallery"
-          className="inline-flex items-center gap-2 rounded-full border border-pink-100 bg-white/80 px-4 py-2 text-sm font-semibold text-[#a92353] shadow-sm transition hover:border-pink-200 hover:bg-white"
+          className="inline-flex items-center gap-2 rounded-full border border-pink-100 bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#a92353] shadow-sm transition hover:border-pink-200 hover:bg-white sm:px-4 sm:py-2 sm:text-sm"
         >
           <FaArrowLeft aria-hidden="true" /> {translate("Back to Our Designs")}
         </Link>
 
-        <header className="mx-auto mt-8 max-w-3xl text-center sm:mt-10">
-          <span className="inline-flex items-center gap-2 rounded-full border border-pink-100 bg-white/90 px-5 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#c52d62] shadow-sm">
+        <header className="mx-auto mt-4 max-w-3xl text-center sm:mt-8">
+          <span className="inline-flex items-center gap-2 rounded-full border border-pink-100 bg-white/90 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#c52d62] shadow-sm sm:px-5 sm:py-2 sm:text-xs">
             <FaPalette aria-hidden="true" /> {translate("Designed around you")}
           </span>
-          <h1 className="mt-5 text-3xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+          <h1 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-gray-900 sm:mt-5 sm:text-5xl">
             {translate("Request a Custom Design")}
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
+          <p className="mx-auto mt-2 max-w-2xl text-xs leading-5 text-gray-600 sm:mt-4 sm:text-base sm:leading-7">
             {translate(
               "Share your inspiration and preferences. Our designer will review your request and contact you to discuss the next steps.",
             )}
           </p>
         </header>
 
-        <div className="mx-auto mt-8 grid max-w-5xl overflow-hidden rounded-[1.75rem] border border-pink-100/80 bg-white shadow-[0_24px_80px_-36px_rgba(169,35,83,0.3)] sm:mt-10 sm:rounded-[2rem] lg:grid-cols-[0.8fr_1.2fr]">
-          <aside className="relative min-h-72 overflow-hidden bg-[#24151d] sm:min-h-80 lg:min-h-full">
+        <div className="mx-auto mt-5 grid max-w-5xl overflow-hidden rounded-[1.5rem] border border-pink-100/80 bg-white shadow-[0_24px_80px_-36px_rgba(169,35,83,0.3)] sm:mt-10 sm:rounded-[2rem] lg:grid-cols-[0.8fr_1.2fr]">
+          <aside className="order-2 relative min-h-40 overflow-hidden bg-[#24151d] sm:min-h-64 lg:order-1 lg:min-h-full">
             <img
               src={customImg}
               alt={translate("A previous Akberet Collection design")}
-              className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-700 hover:scale-105"
+              className="absolute inset-0 h-full w-full object-cover object-center opacity-70 transition duration-700 hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10" />
-            <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-9">
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-pink-200">
+            <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-9">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-pink-200 sm:text-sm">
                 Akberet Collection
               </p>
-              <h2 className="mt-3 max-w-sm text-2xl font-bold leading-snug sm:text-3xl">
+              <h2 className="mt-1.5 max-w-sm text-lg font-bold leading-snug sm:mt-3 sm:text-3xl">
                 {translate("Your idea, thoughtfully brought to life.")}
               </h2>
-              <p className="mt-3 text-sm leading-6 text-white/85">
+              <p className="mt-3 hidden text-sm leading-6 text-white/85 sm:block">
                 {translate(
                   "Add your contact and delivery details so we can follow up about your design.",
                 )}
@@ -198,7 +198,7 @@ const CustomOrder = () => {
 
           <form
             onSubmit={submitCustomOrder}
-            className="grid content-start gap-5 p-5 sm:gap-6 sm:p-9"
+            className="order-1 grid content-start gap-5 p-4 sm:gap-6 sm:p-9 lg:order-2"
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="grid gap-2 text-sm font-semibold text-gray-700">

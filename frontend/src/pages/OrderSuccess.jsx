@@ -1,8 +1,8 @@
-import { useEffect, useState, useCallback } from "react";
+import { useState } from "react";
 
 import { useNavigate } from "react-router-dom";
 
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 import {
   FaCheckCircle,
@@ -32,26 +32,17 @@ const OrderSuccess = () => {
     AM: amTranslations,
   };
 
-  const translate = useCallback(
-    (text) => {
-      return translations[language]?.[text] || text;
-    },
-    [language],
-  );
+  const translate = (text) => translations[language]?.[text] || text;
 
-  const [order, setOrder] = useState(null);
-
-  useEffect(() => {
+  const [order] = useState(() => {
     const saved = localStorage.getItem("fiyorina-order");
 
-    if (saved) {
-      const parsed = JSON.parse(saved);
+    if (!saved) return null;
 
-      setOrder(parsed);
-
-      localStorage.removeItem("fiyorina-cart");
-    }
-  }, []);
+    const parsed = JSON.parse(saved);
+    localStorage.removeItem("fiyorina-cart");
+    return parsed;
+  });
 
   if (!order) {
     return (
@@ -103,6 +94,7 @@ const OrderSuccess = () => {
     : "FY-PENDING";
 
   const paymentConfirmed = data?.paymentStatus === "confirmed";
+  const hasOrderTotal = Number(data?.total) > 0;
 
   return (
     <div
@@ -116,13 +108,14 @@ const OrderSuccess = () => {
       items-center
       justify-center
       px-4
-      py-8
+      py-5
+      sm:py-8
       "
     >
-      <motion.div
+      <Motion.div
         initial={{
           opacity: 0,
-          y: 30,
+          y: 16,
         }}
         animate={{
           opacity: 1,
@@ -130,10 +123,10 @@ const OrderSuccess = () => {
         }}
         className="
         w-full
-        max-w-lg
+        max-w-md
         bg-white
-        rounded-[35px]
-        shadow-2xl
+        rounded-[1.75rem]
+        shadow-[0_24px_70px_-35px_rgba(70,30,45,0.45)]
         border
         border-pink-100
         overflow-hidden
@@ -145,15 +138,18 @@ const OrderSuccess = () => {
           bg-gradient-to-r
           from-[#d81b60]
           to-pink-400
-          p-7
+          px-5
+          py-5
+          sm:px-7
+          sm:py-6
           text-center
           text-white
           "
         >
           <div
             className="
-            w-20
-            h-20
+            w-14
+            h-14
             mx-auto
             bg-white
             rounded-full
@@ -166,15 +162,16 @@ const OrderSuccess = () => {
             <FaCheckCircle
               className="
               text-green-500
-              text-5xl
+              text-3xl
               "
             />
           </div>
 
           <h1
             className="
-            mt-4
-            text-3xl
+            mt-3
+            text-2xl
+            sm:text-3xl
             font-black
             "
           >
@@ -184,13 +181,14 @@ const OrderSuccess = () => {
           <p
             className="
             text-white/90
-            mt-2
+            mt-1.5
+            text-sm
             "
           >
-            {translate("Thank you for choosing Akberet")}
+            {translate("Thank you for choosing Akberet Collection")}
           </p>
-        </div>{" "}
-        <div className="p-6">
+        </div>
+        <div className="p-4 sm:p-5">
           {/* CUSTOMER */}
           <div
             className="
@@ -199,7 +197,7 @@ const OrderSuccess = () => {
           >
             <p
               className="
-              text-xs
+              text-[10px]
               uppercase
               tracking-widest
               text-gray-400
@@ -211,8 +209,9 @@ const OrderSuccess = () => {
 
             <h2
               className="
-              mt-2
-              text-3xl
+              mt-1
+              text-xl
+              sm:text-2xl
               font-black
               text-[#d81b60]
               "
@@ -222,8 +221,8 @@ const OrderSuccess = () => {
 
             <p
               className="
-              mt-2
-              text-sm
+              mt-1
+              text-xs
               text-gray-500
               "
             >
@@ -232,7 +231,7 @@ const OrderSuccess = () => {
 
             <p
               className="
-              text-sm
+              text-xs
               text-gray-500
               "
             >
@@ -243,17 +242,12 @@ const OrderSuccess = () => {
           <div
             className={`
 
-            mt-5
-
-            rounded-3xl
-
-            p-4
-
+            mt-4
+            rounded-2xl
+            p-3
             flex
-
             items-center
-
-            gap-4
+            gap-3
 
 
             ${
@@ -266,8 +260,8 @@ const OrderSuccess = () => {
           >
             <div
               className="
-              w-12
-              h-12
+              w-10
+              h-10
               rounded-full
               bg-white
               flex
@@ -279,14 +273,14 @@ const OrderSuccess = () => {
                 <FaCheckCircle
                   className="
                     text-green-600
-                    text-xl
+                    text-lg
                     "
                 />
               ) : (
                 <FaClock
                   className="
                     text-orange-500
-                    text-xl
+                    text-lg
                     "
                 />
               )}
@@ -296,6 +290,7 @@ const OrderSuccess = () => {
               <h3
                 className="
                 font-black
+                text-sm
                 text-gray-900
                 "
               >
@@ -306,7 +301,7 @@ const OrderSuccess = () => {
 
               <p
                 className="
-                text-sm
+                text-xs
                 text-gray-600
                 "
               >
@@ -318,19 +313,19 @@ const OrderSuccess = () => {
           </div>
           {/* SUMMARY */}
           <div
-            className="
-            mt-5
+            className={`
+            mt-4
             grid
-            grid-cols-2
-            gap-4
-            "
+            gap-3
+            ${hasOrderTotal ? "grid-cols-2" : "grid-cols-1"}
+            `}
           >
             <div
               className="
               bg-gray-900
               text-white
-              rounded-3xl
-              p-5
+              rounded-2xl
+              p-4
               "
             >
               <FaShoppingBag
@@ -344,7 +339,7 @@ const OrderSuccess = () => {
                 className="
                 text-xs
                 text-gray-400
-                mt-3
+                mt-2
                 "
               >
                 {translate("ITEMS")}
@@ -352,7 +347,7 @@ const OrderSuccess = () => {
 
               <p
                 className="
-                text-2xl
+                text-xl
                 font-black
                 "
               >
@@ -360,56 +355,60 @@ const OrderSuccess = () => {
               </p>
             </div>
 
-            <div
-              className="
-              bg-[#d81b60]
-              text-white
-              rounded-3xl
-              p-5
-              "
-            >
-              <FaGem
+            {hasOrderTotal && (
+              <div
                 className="
-                text-pink-200
-                text-xl
-                "
-              />
-
-              <p
-                className="
-                text-xs
-                text-white/70
-                mt-3
+                bg-[#d81b60]
+                text-white
+                rounded-2xl
+                p-4
                 "
               >
-                {translate("TOTAL")}
-              </p>
+                <FaGem
+                  className="
+                  text-pink-200
+                  text-lg
+                  "
+                />
 
-              <p
-                className="
-                text-xl
-                font-black
-                "
-              >
-                {data?.total?.toLocaleString() || 0} ETB
-              </p>
-            </div>
+                <p
+                  className="
+                  text-xs
+                  text-white/70
+                  mt-2
+                  "
+                >
+                  {translate("TOTAL")}
+                </p>
+
+                <p
+                  className="
+                  text-lg
+                  font-black
+                  "
+                >
+                  {Number(data.total).toLocaleString()} ETB
+                </p>
+              </div>
+            )}
           </div>
           {/* DETAILS */}
           <div
             className="
-            mt-5
-            space-y-3
+            mt-4
+            grid
+            gap-2
+            sm:grid-cols-2
             "
           >
             <div
               className="
               flex
               items-center
-              gap-4
+              gap-3
               bg-pink-50
-              rounded-2xl
-              p-4
+              rounded-xl
+              p-3
               "
             >
               <FaCreditCard
@@ -432,10 +431,10 @@ const OrderSuccess = () => {
               className="
               flex
               items-center
-              gap-4
+              gap-3
               bg-pink-50
-              rounded-2xl
-              p-4
+              rounded-xl
+              p-3
               "
             >
               <FaRulerCombined
@@ -446,7 +445,8 @@ const OrderSuccess = () => {
 
               <span
                 className="
-                font-bold
+                text-sm
+                font-semibold
                 text-gray-800
                 "
               >
@@ -458,19 +458,19 @@ const OrderSuccess = () => {
           <div
             className="
             mt-5
-            rounded-3xl
+            rounded-2xl
             bg-gray-900
             text-white
-            p-5
+            p-4
             flex
-            gap-4
+            gap-3
             items-center
             "
           >
             <div
               className="
-              w-12
-              h-12
+              w-10
+              h-10
               rounded-full
               bg-[#d81b60]
               flex
@@ -504,10 +504,11 @@ const OrderSuccess = () => {
           <button
             onClick={() => navigate("/")}
             className="
-            mt-6
+            mt-4
             w-full
-            py-4
-            rounded-2xl
+            min-h-12
+            py-3
+            rounded-xl
             bg-[#d81b60]
             hover:bg-[#c2185b]
             text-white
@@ -526,7 +527,7 @@ const OrderSuccess = () => {
             <FaArrowRight />
           </button>
         </div>
-      </motion.div>
+      </Motion.div>
     </div>
   );
 };
