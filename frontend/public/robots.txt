@@ -2,4 +2,4 @@
 
 Allow: /
 
-Sitemap: https://fiyorinachiffon.com/sitemap.xml
+Sitemap: https://akberet-collection.vercel.app/sitemap.xml

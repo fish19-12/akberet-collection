@@ -45,7 +45,7 @@ const Home = () => {
 
         {/* CANONICAL */}
 
-        <link rel="canonical" href="https://fiyorinachiffon.com/" />
+        <link rel="canonical" href="https://akberet-collection.vercel.app/" />
 
         {/* ================= OPEN GRAPH ================= */}
 
@@ -66,10 +66,16 @@ const Home = () => {
 
         <meta
           property="og:image"
-          content="https://fiyorinachiffon.com/logo.png"
+          content="https://akberet-collection.vercel.app/akberet-share.png"
         />
 
-        <meta property="og:url" content="https://fiyorinachiffon.com/" />
+        <meta property="og:image:type" content="image/png" />
+
+        <meta property="og:image:width" content="1200" />
+
+        <meta property="og:image:height" content="630" />
+
+        <meta property="og:url" content="https://akberet-collection.vercel.app/" />
 
         <meta property="og:type" content="website" />
 
@@ -95,7 +101,7 @@ const Home = () => {
 
         <meta
           name="twitter:image"
-          content="https://fiyorinachiffon.com/logo.png"
+          content="https://akberet-collection.vercel.app/akberet-share.png"
         />
 
         {/* ================= STRUCTURED DATA ================= */}
@@ -110,10 +116,10 @@ const Home = () => {
 
           "name":"Akberet Collection",
 
-          "url":"https://fiyorinachiffon.com/",
+          "url":"https://akberet-collection.vercel.app/",
 
           "image":
-          "https://fiyorinachiffon.com/logo.png",
+          "https://akberet-collection.vercel.app/logo.png",
 
 
           "description":
