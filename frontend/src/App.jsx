@@ -16,7 +16,6 @@ import NatiAIChat from "./components/NatiAIChat";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
-import Services from "./pages/Services";
 import Gallery from "./pages/Gallery";
 import Reviews from "./pages/Reviews";
 import Booking from "./pages/Booking";
@@ -25,8 +24,6 @@ import CustomOrder from "./pages/CustomOrder";
 
 import CartPage from "./pages/CartPage";
 import OrderSuccess from "./pages/OrderSuccess";
-
-import AllDesignsGallery from "./pages/gallery/AllDesignsGallery";
 
 /* ================= SCROLL TO TOP ================= */
 
@@ -71,11 +68,11 @@ min-h-screen
 
             <Route path="/about" element={<About />} />
 
-            <Route path="/services" element={<Services />} />
+            <Route path="/services" element={<Navigate to="/custom-order" replace />} />
 
             <Route path="/gallery" element={<Gallery />} />
 
-            <Route path="/gallery/all" element={<AllDesignsGallery />} />
+            <Route path="/gallery/all" element={<Navigate to="/gallery" replace />} />
 
             <Route path="/custom-order" element={<CustomOrder />} />
 
@@ -87,12 +84,12 @@ min-h-screen
 
             <Route
               path="/gallery/chiffon"
-              element={<Navigate to="/gallery/all" replace />}
+              element={<Navigate to="/gallery" replace />}
             />
 
             <Route
               path="/gallery/modern"
-              element={<Navigate to="/gallery/all" replace />}
+              element={<Navigate to="/gallery" replace />}
             />
 
             {/* CART */}

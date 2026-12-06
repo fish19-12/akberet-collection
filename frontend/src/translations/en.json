@@ -436,9 +436,12 @@
   "Describe the style, colors, fit, fabric, or other details you have in mind.": "Describe the style, colors, fit, fabric, or other details you have in mind.",
   "Inspiration photo": "Inspiration photo",
   "Choose a photo": "Choose a photo",
+  "Change photo": "Change photo",
+  "Remove photo": "Remove photo",
+  "Selected photo": "Photo selected",
+  "Selected design photo": "Selected design photo",
   "JPG, PNG, or WebP · Up to 3 MB": "JPG, PNG, or WebP · Up to 3 MB",
-  "Custom design requests are submitted through this website. Telegram is available for chat support only.": "Custom design requests are submitted through this website. Telegram is available for chat support only.",
-  "Please upload a JPG, PNG, or WebP inspiration photo.": "Please upload a JPG, PNG, or WebP inspiration photo.",
+  "Please upload a JPG, PNG, or WebP design photo.": "Please upload a JPG, PNG, or WebP design photo.",
   "Please upload a JPG, PNG, or WebP image.": "Please upload a JPG, PNG, or WebP image.",
   "Please choose an image smaller than 3 MB.": "Please choose an image smaller than 3 MB.",
   "Your custom order request has been received. We will contact you soon.": "Your custom order request has been received. We will contact you soon.",
@@ -452,5 +455,12 @@
   "Your design request has been received.": "Your design request has been received.",
   "We will call you to confirm your details and explain the next steps.": "We will call you to confirm your details and explain the next steps.",
   "Continue browsing designs": "Continue browsing designs",
-  "Return to home": "Return to home"
+  "Return to home": "Return to home",
+  "Customer Voices": "Customer Voices",
+  "Customer Reviews & Satisfaction": "Customer Reviews & Satisfaction",
+  "We sincerely thank every customer who loves and trusts Akberet Collection and continues to be part of our journey. Your honest feedback means a great deal to us, and your trust inspires us to keep growing.": "We sincerely thank every customer who loves and trusts Akberet Collection and continues to be part of our journey. Your honest feedback means a great deal to us, and your trust inspires us to keep growing.",
+  "Dubai, United Arab Emirates": "Dubai, United Arab Emirates",
+  "Customer Review": "Customer Review",
+  "Fast and Reliable Service": "Fast and Reliable Service",
+  "The service from placing my order through delivery was excellent. Akberet Collection is a place you can trust for quality and care. Thank you, Akberet Collection!": "The service from placing my order through delivery was excellent. Akberet Collection is a place you can trust for quality and care. Thank you, Akberet Collection!"
 }

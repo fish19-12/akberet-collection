@@ -1,11 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import {
   FaArrowLeft,
   FaArrowRight,
   FaCheckCircle,
+  FaImage,
   FaPalette,
+  FaTimes,
   FaUpload,
 } from "react-icons/fa";
 import customImg from "../assets/custom1.jpg";
@@ -25,6 +27,8 @@ const CustomOrder = () => {
   const [address, setAddress] = useState("");
   const [details, setDetails] = useState("");
   const [photo, setPhoto] = useState(null);
+  const [photoPreview, setPhotoPreview] = useState("");
+  const photoInputRef = useRef(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -36,12 +40,24 @@ const CustomOrder = () => {
     }
   }, [submitted]);
 
+  useEffect(() => {
+    if (!photo) {
+      setPhotoPreview("");
+      return;
+    }
+
+    const previewUrl = URL.createObjectURL(photo);
+    setPhotoPreview(previewUrl);
+
+    return () => URL.revokeObjectURL(previewUrl);
+  }, [photo]);
+
   const submitCustomOrder = async (event) => {
     event.preventDefault();
     setError("");
 
     if (!photo || !["image/jpeg", "image/png", "image/webp"].includes(photo.type)) {
-      setError(translate("Please upload a JPG, PNG, or WebP inspiration photo."));
+      setError(translate("Please upload a JPG, PNG, or WebP design photo."));
       return;
     }
 
@@ -130,42 +146,46 @@ const CustomOrder = () => {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#fff7f9] via-white to-[#ffe8ef] px-5 pb-20 pt-6 sm:px-8 md:pt-32">
+    <main className="relative isolate min-h-screen overflow-hidden bg-gradient-to-br from-[#fff7f9] via-white to-[#ffe8ef] px-4 pb-20 pt-6 sm:px-8 md:pt-32">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 top-32 -z-10 h-80 w-80 rounded-full bg-pink-200/30 blur-3xl"
+      />
       <section className="mx-auto max-w-6xl">
         <Link
           to="/gallery"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#a92353] transition hover:gap-3"
+          className="inline-flex items-center gap-2 rounded-full border border-pink-100 bg-white/80 px-4 py-2 text-sm font-semibold text-[#a92353] shadow-sm transition hover:border-pink-200 hover:bg-white"
         >
           <FaArrowLeft aria-hidden="true" /> {translate("Back to Our Designs")}
         </Link>
 
-        <header className="mx-auto mt-5 max-w-3xl text-center md:mt-8">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#c52d62] shadow-sm">
+        <header className="mx-auto mt-8 max-w-3xl text-center sm:mt-10">
+          <span className="inline-flex items-center gap-2 rounded-full border border-pink-100 bg-white/90 px-5 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#c52d62] shadow-sm">
             <FaPalette aria-hidden="true" /> {translate("Designed around you")}
           </span>
-          <h1 className="mt-5 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+          <h1 className="mt-5 text-3xl font-bold tracking-tight text-gray-900 sm:text-5xl">
             {translate("Request a Custom Design")}
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-gray-600">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
             {translate(
               "Share your inspiration and preferences. Our designer will review your request and contact you to discuss the next steps.",
             )}
           </p>
         </header>
 
-        <div className="mx-auto mt-10 grid max-w-5xl overflow-hidden rounded-[2rem] border border-pink-100 bg-white shadow-xl lg:grid-cols-[0.8fr_1.2fr]">
-          <aside className="relative min-h-64 overflow-hidden bg-[#24151d] lg:min-h-full">
+        <div className="mx-auto mt-8 grid max-w-5xl overflow-hidden rounded-[1.75rem] border border-pink-100/80 bg-white shadow-[0_24px_80px_-36px_rgba(169,35,83,0.3)] sm:mt-10 sm:rounded-[2rem] lg:grid-cols-[0.8fr_1.2fr]">
+          <aside className="relative min-h-72 overflow-hidden bg-[#24151d] sm:min-h-80 lg:min-h-full">
             <img
               src={customImg}
               alt={translate("A previous Akberet Collection design")}
-              className="absolute inset-0 h-full w-full object-cover opacity-75"
+              className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-700 hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10" />
-            <div className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-9">
+            <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-9">
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-pink-200">
                 Akberet Collection
               </p>
-              <h2 className="mt-3 text-2xl font-bold leading-snug sm:text-3xl">
+              <h2 className="mt-3 max-w-sm text-2xl font-bold leading-snug sm:text-3xl">
                 {translate("Your idea, thoughtfully brought to life.")}
               </h2>
               <p className="mt-3 text-sm leading-6 text-white/85">
@@ -178,7 +198,7 @@ const CustomOrder = () => {
 
           <form
             onSubmit={submitCustomOrder}
-            className="grid gap-5 p-6 sm:p-9"
+            className="grid content-start gap-5 p-5 sm:gap-6 sm:p-9"
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="grid gap-2 text-sm font-semibold text-gray-700">
@@ -191,7 +211,7 @@ const CustomOrder = () => {
                   maxLength={100}
                   autoComplete="name"
                   required
-                  className="rounded-xl border border-gray-200 px-4 py-3 font-normal outline-none transition focus:border-[#c52d62] focus:ring-2 focus:ring-pink-100"
+                  className="min-w-0 rounded-xl border border-gray-200 bg-white px-4 py-3 font-normal outline-none transition placeholder:text-gray-400 focus:border-[#c52d62] focus:ring-4 focus:ring-pink-100/80"
                 />
               </label>
 
@@ -205,7 +225,7 @@ const CustomOrder = () => {
                   maxLength={30}
                   autoComplete="tel"
                   required
-                  className="rounded-xl border border-gray-200 px-4 py-3 font-normal outline-none transition focus:border-[#c52d62] focus:ring-2 focus:ring-pink-100"
+                  className="min-w-0 rounded-xl border border-gray-200 bg-white px-4 py-3 font-normal outline-none transition placeholder:text-gray-400 focus:border-[#c52d62] focus:ring-4 focus:ring-pink-100/80"
                 />
               </label>
             </div>
@@ -223,7 +243,7 @@ const CustomOrder = () => {
                 placeholder={translate(
                   "Area, city, and any helpful delivery details",
                 )}
-                className="rounded-xl border border-gray-200 px-4 py-3 font-normal outline-none transition focus:border-[#c52d62] focus:ring-2 focus:ring-pink-100"
+                className="min-w-0 rounded-xl border border-gray-200 bg-white px-4 py-3 font-normal outline-none transition placeholder:text-gray-400 focus:border-[#c52d62] focus:ring-4 focus:ring-pink-100/80"
               />
             </label>
 
@@ -239,40 +259,74 @@ const CustomOrder = () => {
                 placeholder={translate(
                   "Describe the style, colors, fit, fabric, or other details you have in mind.",
                 )}
-                className="resize-y rounded-xl border border-gray-200 px-4 py-3 font-normal outline-none transition focus:border-[#c52d62] focus:ring-2 focus:ring-pink-100"
+                className="min-w-0 resize-y rounded-xl border border-gray-200 bg-white px-4 py-3 font-normal outline-none transition placeholder:text-gray-400 focus:border-[#c52d62] focus:ring-4 focus:ring-pink-100/80"
               />
             </label>
 
-            <label className="grid gap-2 text-sm font-semibold text-gray-700">
-              {translate("Inspiration photo")}
-              <span className="flex items-center gap-3 rounded-xl border border-dashed border-gray-300 bg-gray-50 px-4 py-4 font-normal text-gray-600 transition hover:border-[#c52d62]">
-                <FaUpload aria-hidden="true" className="shrink-0 text-[#c52d62]" />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-medium">
-                    {translate("Choose a photo")}
-                  </span>
-                  <span className="mt-1 block text-xs text-gray-500">
-                    {translate("JPG, PNG, or WebP · Up to 3 MB")}
-                  </span>
-                </span>
-                <input
-                  type="file"
-                  name="designPhoto"
-                  accept="image/jpeg,image/png,image/webp"
-                  required
-                  onChange={(event) =>
-                    setPhoto(event.target.files?.[0] || null)
-                  }
-                  className="max-w-[150px] text-xs"
-                />
+            <div className="grid gap-2">
+              <span className="text-sm font-semibold text-gray-700">
+                {translate("Inspiration photo")}
               </span>
-            </label>
-
-            <p className="text-xs leading-5 text-gray-500">
-              {translate(
-                "Custom design requests are submitted through this website. Telegram is available for chat support only.",
-              )}
-            </p>
+              <div className="rounded-2xl border border-dashed border-pink-200 bg-gradient-to-br from-[#fff9fb] to-[#fff3f6] p-4 transition hover:border-[#c52d62] sm:p-5">
+                <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                  {photoPreview ? (
+                    <img
+                      src={photoPreview}
+                      alt={translate("Selected design photo")}
+                      className="h-20 w-20 shrink-0 rounded-xl border border-white object-cover shadow-sm"
+                    />
+                  ) : (
+                    <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-white text-3xl text-[#c52d62] shadow-sm">
+                      <FaImage aria-hidden="true" />
+                    </span>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="break-all text-sm font-semibold text-gray-800">
+                      {photo?.name || translate("Choose a photo")}
+                    </p>
+                    <p className="mt-1 text-xs leading-5 text-gray-500">
+                      {translate("JPG, PNG, or WebP · Up to 3 MB")}
+                    </p>
+                  </div>
+                  <label className="relative inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-[#c52d62] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#a92353] focus-within:ring-4 focus-within:ring-pink-200 sm:w-auto">
+                    <FaUpload aria-hidden="true" />
+                    <span>{translate(photo ? "Change photo" : "Choose a photo")}</span>
+                    <input
+                      type="file"
+                      name="designPhoto"
+                      ref={photoInputRef}
+                      accept="image/jpeg,image/png,image/webp"
+                      required
+                      aria-label={translate("Inspiration photo")}
+                      onChange={(event) =>
+                        setPhoto(event.target.files?.[0] || null)
+                      }
+                      className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                    />
+                  </label>
+                </div>
+                {photo && (
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-pink-100 pt-3">
+                    <span className="text-xs text-gray-500">
+                      {translate("Selected photo")}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPhoto(null);
+                        if (photoInputRef.current) {
+                          photoInputRef.current.value = "";
+                        }
+                      }}
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-gray-600 transition hover:bg-white hover:text-[#a92353]"
+                    >
+                      <FaTimes aria-hidden="true" />
+                      {translate("Remove photo")}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
 
             {error && (
               <p role="alert" className="text-sm font-medium text-red-600">
@@ -282,7 +336,7 @@ const CustomOrder = () => {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c52d62] px-6 py-3.5 font-semibold text-white transition hover:bg-[#a92353] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c52d62] px-6 py-3.5 font-semibold text-white shadow-lg shadow-pink-200/70 transition hover:-translate-y-0.5 hover:bg-[#a92353] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading
                 ? translate("Submitting request...")

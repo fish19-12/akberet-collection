@@ -73,7 +73,7 @@ const Navbar = () => {
 
     {
       name: "Custom Design",
-      path: "/services",
+      path: "/custom-order",
     },
 
   ];

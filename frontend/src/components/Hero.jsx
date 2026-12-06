@@ -1,15 +1,14 @@
 import { Link } from "react-router-dom";
-import { useEffect, useState, useCallback } from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { useTypewriter, Cursor } from "react-simple-typewriter";
-import { FaArrowRight, FaGem } from "react-icons/fa";
+import { FaArrowRight } from "react-icons/fa";
 
 import { useLanguage } from "../context/LanguageContext.jsx";
 
 import en from "../translations/en.json";
 import am from "../translations/am.json";
 
-import hero from "../assets/hero.jpg";
+import hero from "../assets/hero1.png";
 
 const Hero = () => {
   const { language } = useLanguage();
@@ -19,40 +18,26 @@ const Hero = () => {
     AM: am,
   };
 
-  const translate = useCallback(
-    (text) => {
-      return translations[language]?.[text] || text;
-    },
-    [language],
-  );
+  const translate = (text) => translations[language]?.[text] || text;
 
-  const [description, setDescription] = useState("");
-
-  useEffect(() => {
-    setDescription(
-      translate(
-        "Explore Akberet Collection designs, Habesha clothing, and custom fashion created around your vision.",
-      ),
-    );
-  }, [language, translate]);
+  const heroLines =
+    language === "AM"
+      ? [
+          "ውበትዎ ልዩ ነው፤ ስታይልዎም እንዲሁ!",
+          "ፋሽንን ከፈጠራ ጋር፣ ውበትን ከማንነት ጋር።",
+          "የራስዎን ውበት በራስዎ መንገድ ይግለጹ።",
+        ]
+      : [
+          "Your beauty is unique. Your style is too.",
+          "Where creativity shapes fashion and identity defines beauty.",
+          "Express your beauty in a way that is entirely your own.",
+        ];
 
   const [text] = useTypewriter({
-    words: [
-      translate("Akberet Collection"),
-
-      translate("Luxury Ethiopian Fashion"),
-
-      translate("Habesha Fashion"),
-
-      translate("Custom Fashion Creation"),
-    ],
-
+    words: heroLines,
     loop: true,
-
-    typeSpeed: 70,
-
-    deleteSpeed: 40,
-
+    typeSpeed: 58,
+    deleteSpeed: 32,
     delaySpeed: 1800,
   });
 
@@ -61,7 +46,7 @@ const Hero = () => {
       className="
 relative
 h-[620px]
-sm:h-[700px]
+sm:h-[720px]
 w-full
 overflow-hidden
 "
@@ -79,7 +64,8 @@ overflow-hidden
 absolute
 inset-0
 bg-cover
-bg-center
+bg-[center_32%]
+sm:bg-center
 "
         style={{
           backgroundImage: `url(${hero})`,
@@ -93,9 +79,9 @@ bg-center
 absolute
 inset-0
 bg-gradient-to-r
-from-black/70
+from-black/75
 via-black/35
-to-transparent
+to-black/5
 "
       />
 
@@ -106,7 +92,7 @@ inset-0
 bg-gradient-to-t
 from-black/70
 via-transparent
-to-transparent
+to-black/15
 "
       />
 
@@ -116,16 +102,17 @@ to-transparent
         className="
 relative
 z-10
-h-full
+ h-full
 max-w-7xl
 mx-auto
 px-5
 sm:px-8
 flex
-items-center
+items-end
+sm:items-center
 "
       >
-        <motion.div
+        <Motion.div
           initial={{
             opacity: 0,
 
@@ -142,33 +129,21 @@ items-center
           className="
 max-w-xl
 text-white
-mt-10
+pb-28
+sm:mt-10
+sm:pb-0
 "
         >
           {/* BADGE */}
 
-          <div
-            className="
-inline-flex
-items-center
-gap-2
-px-4
-py-2
-rounded-full
-bg-white/20
-backdrop-blur-lg
-border
-border-white/30
-text-xs
-font-bold
-uppercase
-tracking-widest
-"
-          >
-            <FaGem />
-
-            {translate("Luxury Fashion House")}
-          </div>
+          <p className="text-xs font-bold uppercase tracking-[0.28em] text-white/80">
+            Akberet Collection
+          </p>
+          <p className="mt-3 max-w-md text-sm font-semibold leading-6 text-white/95 sm:text-base">
+            {language === "AM"
+              ? "ከየትም ይዘዙ፣ ያሉበት ድረስ እናደርሳለን"
+              : "Your Style, Delivered Worldwide"}
+          </p>
 
           {/* TITLE */}
 
@@ -182,17 +157,16 @@ font-black
 leading-tight
 "
           >
-            {translate("Create Your")}
-
             <span
               className="
 block
-text-[#FF4F91]
+text-white
 "
             >
-              {text}
-
-              <Cursor cursorStyle="|" />
+              <span className="block min-h-[2.6em] text-[#FF769F] sm:min-h-[2em]">
+                {text}
+                <Cursor cursorStyle="|" />
+              </span>
             </span>
           </h2>
 
@@ -208,7 +182,9 @@ max-w-md
 leading-relaxed
 "
           >
-            {description}
+            {language === "AM"
+              ? "ለእርስዎ የተዘጋጁ የፋሽን ዲዛይኖች፣ ልዩ የባህል አልባሳት እና ዘመናዊ ፈጠራዎች።"
+              : "Distinctive fashion, cultural elegance, and bespoke creations designed around you."}
           </p>
 
           {/* BUTTONS */}
@@ -270,28 +246,12 @@ transition
             </Link>
           </div>
 
-          {/* FEATURES */}
-
-          <div
-            className="
-mt-8
-flex
-gap-5
-text-xs
-font-semibold
-text-white/80
-"
-          >
-            <span>✨ {translate("Luxury")}</span>
-
-            <span>✨ {translate("Custom")}</span>
-          </div>
-        </motion.div>
+        </Motion.div>
       </div>
 
       {/* SCROLL */}
 
-      <motion.div
+      <Motion.div
         animate={{
           y: [0, 10, 0],
         }}
@@ -313,7 +273,7 @@ sm:block
 "
       >
         {translate("SCROLL ↓")}
-      </motion.div>
+      </Motion.div>
     </section>
   );
 };

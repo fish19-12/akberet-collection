@@ -1,9 +1,8 @@
 import Hero from "../components/Hero";
-import Services from "./Services";
-import Gallery from "./Gallery";
 import Reviews from "./Reviews";
 import About from "./About";
 import Contact from "./Contact";
+import Gallery from "./Gallery";
 
 import { Helmet } from "react-helmet-async";
 
@@ -144,9 +143,6 @@ const Home = () => {
       {/* ================= PAGE CONTENT ================= */}
 
       <Hero />
-
-      <Services />
-
       <Gallery />
 
       <Reviews />
