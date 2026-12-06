@@ -1,26 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { motion as Motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
+import { useLanguage } from "../context/LanguageContext.jsx";
 import {
   FaPaperPlane,
   FaTimes,
   FaMagic,
   FaTelegramPlane,
+  FaPhone,
 } from "react-icons/fa";
 
 import axios from "axios";
 import logo from "../assets/logo.jpg";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
-
-const starterPrompts = [
-  "How can I order a design from the gallery?",
-
-  "What services does Akberet Collection provide?",
-
-  "How can I request Habesha clothing?",
-
-  "How do I request a custom design?",
-];
 
 function renderMarkdownContent(content) {
   if (!content) return null;
@@ -57,6 +50,43 @@ function renderMarkdownContent(content) {
 }
 
 export default function NatiAIChat() {
+  const { language } = useLanguage();
+  const amharic = language === "AM";
+  const starterPrompts = amharic
+    ? [
+        "አክበረት ማን ናት?",
+        "ከጋለሪው ዲዛይን እንዴት ላዝዝ?",
+        "የራሴን ዲዛይን እንዴት ላስመዝግብ?",
+        "ቀጠሮ እንዴት ላስይዝ?",
+      ]
+    : [
+        "Who is Akberet?",
+        "How do I order a gallery design?",
+        "How do I request a custom design?",
+        "How can I book an appointment?",
+      ];
+  const welcomeMessage = amharic
+    ? `እንኳን ወደ አክበረት ኮሌክሽን በደህና መጡ። አክበረት የፋሽን ዲዛይነር እና የብራንዱ መስራች ስትሆን፣ የሀበሻ፣ የባህላዊ፣ ዘመናዊ እና የግል ዲዛይኖችን ታቀርባለች። በTikTok ከ420K በላይ ተከታዮች አሏት።
+
+እንዴት ማዘዝ ይችላሉ?
+- ከጋለሪው ዲዛይን ለማዘዝ ዲዛይኑን ይምረጡ፣ “አሁን ይዘዙ” ይጫኑ እና በጋሪው ያለውን የክፍያና የማድረሻ ሂደት ይከተሉ።
+- የራስዎትን ዲዛይን ለማዘዝ “Custom Order” ወይም የግል ዲዛይን መጠየቂያውን ይክፈቱ፤ ስም፣ ስልክ፣ አድራሻ፣ የዲዛይን ዝርዝር እና ምስል ያስገቡ። JPG፣ PNG ወይም WebP እስከ 3 ሜባ ይቀበላል።
+- ቀጠሮ ለማስያዝ “Booking” ገጹን ይጠቀሙ፤ አገልግሎት፣ ቀን እና ክፍት ሰዓት ይምረጡ። ገጹ 1,000 ብር ቅድመ ክፍያና የክፍያ ማረጋገጫ ምስል ይጠይቃል።
+
+ዓለም አቀፍ ትዕዛዞች እንቀበላለን፤ ወደ ዱባይ፣ ሳውዲ አረቢያ፣ አሜሪካ እና ሌሎች መዳረሻዎች ማድረስ አለ። የማድረሻ ዋጋና ጊዜ እንደ መዳረሻው ስለሚለያይ ያረጋግጡ።
+
+ስልክ: 0980397754 · የቴሌግራም ድጋፍ: @alpha_zu (ትዕዛዝ ለመላክ ሳይሆን ለውይይት ብቻ)።`
+    : `Welcome to Akberet Collection. Akberet is the founder and fashion designer behind the brand, creating Habesha, cultural, contemporary, and custom designs. The About page lists 420K+ TikTok followers.
+
+How to order:
+- Gallery design: choose a design, select “Order Now,” then follow the cart checkout for delivery, measurements, and payment.
+- Custom design: open “Custom Order” or “Request custom design” and submit your name, phone, delivery address, design details, and a reference photo. JPG, PNG, or WebP up to 3 MB is accepted.
+- Appointment: use the “Booking” page to choose a service, date, and available time. The page currently requires a 1,000 Birr deposit and payment screenshot.
+
+Worldwide orders are accepted, with delivery to Dubai, Saudi Arabia, the United States, and other destinations. Confirm destination availability, delivery fees, and timing with the team.
+
+Phone: 0980397754 · Telegram support: @alpha_zu (chat support only, not for submitting orders).`;
+
   const [open, setOpen] = useState(false);
 
   const [input, setInput] = useState("");
@@ -66,16 +96,7 @@ export default function NatiAIChat() {
   const [messages, setMessages] = useState([
     {
       role: "assistant",
-
-      content: `እንኳን ወደ አክበረት ኮሌክሽን በደህና መጡ።
-
-ከጋለሪያችን የተሰሩ ዲዛይኖችን ማዘዝ ወይም የሚፈልጉትን ፎቶና ዝርዝር መረጃ በመላክ የራስዎትን ዲዛይን ማዘዝ ይችላሉ።
-
-Welcome to Akberet Collection. Browse our previous designs or choose Custom Order in the home hero or Request custom design on Our Designs. Telegram is for direct chat support only.
-
-የራስዎትን ዲዛይን ለመጠየቅ በመነሻ ገጹ ያለውን Custom Order ወይም በOur Designs ያለውን Request custom design ይጫኑ። ቴሌግራም ለቀጥታ ውይይት ብቻ ነው።
-
-እንዴት ልንርዳዎ?`,
+      content: welcomeMessage,
     },
   ]);
 
@@ -84,6 +105,14 @@ Welcome to Akberet Collection. Browse our previous designs or choose Custom Orde
   });
 
   const bottomRef = useRef(null);
+
+  useEffect(() => {
+    setMessages((currentMessages) =>
+      currentMessages.length === 1
+        ? [{ ...currentMessages[0], content: welcomeMessage }]
+        : currentMessages,
+    );
+  }, [welcomeMessage]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({
@@ -124,20 +153,22 @@ Welcome to Akberet Collection. Browse our previous designs or choose Custom Orde
         {
           role: "assistant",
 
-          content:
-            res.data.reply || "How can I help you with Akberet Collection?",
+          content: res.data.reply ||
+            (amharic
+              ? "ከአክበረት ኮሌክሽን ጋር በተያያዘ እንዴት ልርዳዎ?"
+              : "How can I help you with Akberet Collection?"),
         },
       ]);
     } catch (error) {
-      console.log(error);
-
       setMessages((prev) => [
         ...prev,
 
         {
           role: "assistant",
 
-          content: "Sorry, our chat is temporarily unavailable. Please use Telegram for direct support.",
+          content: amharic
+            ? "ይቅርታ፣ የውይይት አገልግሎቱ ለጊዜው አይገኝም። በ0980397754 ይደውሉ ወይም በቴሌግራም ለቀጥታ ድጋፍ ያግኙን።"
+            : "Sorry, chat is temporarily unavailable. Call 0980397754 or contact us on Telegram for direct support.",
         },
       ]);
     } finally {
@@ -222,7 +253,7 @@ sm:text-base
 
 "
         >
-          Chat with us
+          {amharic ? "ያነጋግሩን" : "Chat with us"}
         </span>
       </button>
 
@@ -344,7 +375,9 @@ object-cover
                 <div>
                   <p className="font-bold">Akberet Collection</p>
 
-                  <p className="text-xs">Design support</p>
+                  <p className="text-xs">
+                    {amharic ? "የዲዛይን ድጋፍ" : "Design support"}
+                  </p>
                 </div>
               </div>
 
@@ -384,8 +417,42 @@ p-4
                   className="mb-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#229ED9] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#168ac2]"
                 >
                   <FaTelegramPlane aria-hidden="true" />
-                  ቀጥታ ድጋፍ በቴሌግራም · Direct support
+                  {amharic
+                    ? "ቀጥታ ድጋፍ በቴሌግራም"
+                    : "Chat with us on Telegram"}
                 </a>
+                <a
+                  href="tel:0980397754"
+                  className="mb-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-pink-100 bg-white px-4 py-2.5 text-sm font-semibold text-[#a92353] transition hover:bg-pink-50"
+                >
+                  <FaPhone aria-hidden="true" />
+                  {amharic ? "ይደውሉ: 0980397754" : "Call 0980397754"}
+                </a>
+                <div className="mb-4 grid grid-cols-3 gap-2">
+                  {[
+                    {
+                      to: "/gallery",
+                      label: amharic ? "ዲዛይኖች" : "Gallery",
+                    },
+                    {
+                      to: "/custom-order",
+                      label: amharic ? "ልዩ ትዕዛዝ" : "Custom design",
+                    },
+                    {
+                      to: "/booking",
+                      label: amharic ? "ቀጠሮ" : "Book",
+                    },
+                  ].map(({ to, label }) => (
+                    <Link
+                      key={to}
+                      to={to}
+                      onClick={() => setOpen(false)}
+                      className="flex min-h-10 items-center justify-center rounded-xl border border-pink-100 bg-[#fff9fb] px-2 text-center text-xs font-semibold text-gray-700 transition hover:border-pink-300 hover:text-[#a92353]"
+                    >
+                      {label}
+                    </Link>
+                  ))}
+                </div>
                 {messages.map((msg, index) => (
                   <div
                     key={index}
@@ -435,7 +502,7 @@ text-gray-500
 
 "
                   >
-                    Preparing a response...
+                    {amharic ? "መልስ በማዘጋጀት ላይ..." : "Preparing a response..."}
                   </div>
                 )}
 
@@ -530,7 +597,11 @@ px-3
                     onKeyDown={(e) => {
                       if (e.key === "Enter") sendMessage();
                     }}
-                    placeholder="Ask us about designs..."
+                    placeholder={
+                      amharic
+                        ? "ስለ ዲዛይኖች ይጠይቁን..."
+                        : "Ask us about designs..."
+                    }
                     className="
 
 flex-1
@@ -564,6 +635,7 @@ text-white
 disabled:opacity-50
 
 "
+                    aria-label={amharic ? "መልዕክት ላክ" : "Send message"}
                   >
                     <FaPaperPlane />
                   </button>
