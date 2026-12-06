@@ -66,7 +66,7 @@ const Home = () => {
 
         <meta
           property="og:image"
-          content="https://fiyorinachiffon.com/og-image.jpg"
+          content="https://fiyorinachiffon.com/logo.png"
         />
 
         <meta property="og:url" content="https://fiyorinachiffon.com/" />
@@ -95,7 +95,7 @@ const Home = () => {
 
         <meta
           name="twitter:image"
-          content="https://fiyorinachiffon.com/og-image.jpg"
+          content="https://fiyorinachiffon.com/logo.png"
         />
 
         {/* ================= STRUCTURED DATA ================= */}

@@ -2,8 +2,6 @@ import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState, useCallback } from "react";
 import { AnimatePresence, motion as Motion } from "framer-motion";
 
-import logo from "../assets/logo.jpg";
-
 import {
   FaHome,
   FaImages,
@@ -251,7 +249,7 @@ group
 "
             >
               <img
-                src={logo}
+                src="/logo.png"
                 alt="Akberet Collection"
                 className="
 
@@ -261,7 +259,9 @@ w-14
 
 rounded-full
 
-object-cover
+object-contain
+
+bg-[#f7f0e2]
 
 border-2
 
@@ -607,7 +607,7 @@ gap-3
 "
           >
             <img
-              src={logo}
+              src="/logo.png"
               alt="Akberet"
               className="
 
@@ -617,7 +617,9 @@ w-11
 
 rounded-full
 
-object-cover
+object-contain
+
+bg-[#f7f0e2]
 
 border-2
 

@@ -10,8 +10,6 @@ import {
 } from "react-icons/fa";
 
 import axios from "axios";
-import logo from "../assets/logo.jpg";
-
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function renderMarkdownContent(content) {
@@ -193,9 +191,9 @@ Telegram support: @alpha_zu (chat support only, not for submitting orders).`;
         ) : (
           <>
             <img
-              src={logo}
+              src="/logo.png"
               alt=""
-              className="h-9 w-9 rounded-full object-cover"
+              className="h-9 w-9 rounded-full bg-[#f7f0e2] object-contain p-0.5"
             />
             <span className="text-sm font-bold sm:text-base">Chat</span>
           </>
@@ -302,7 +300,7 @@ gap-3
 "
               >
                 <img
-                  src={logo}
+                  src="/logo.png"
                   alt="Akberet"
                   className="
 
@@ -312,7 +310,11 @@ w-10
 
 rounded-full
 
-object-cover
+object-contain
+
+bg-[#f7f0e2]
+
+p-0.5
 
 "
                 />
