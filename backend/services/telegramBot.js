@@ -72,9 +72,12 @@ function buildWelcomeMessage(firstName) {
   return [
     `Welcome${greeting} to Denbegnaye AI Support.`,
     "",
-    "I can help with Agent Builder, workflows, templates, Company Knowledge, integrations, and troubleshooting.",
+    "I can help you with:",
+    "• Agent Builder and workflow setup",
+    "• Templates and Company Knowledge",
+    "• Integrations and troubleshooting",
     "",
-    "Ask your question here or choose one of the links below. Please do not send passwords, API keys, verification codes, or payment details.",
+    "Send a question here or choose one of the links below. Never send passwords, API keys, verification codes, or payment details.",
   ].join("\n");
 }
 
@@ -283,6 +286,12 @@ async function startTelegramBot() {
     }
   });
 
+  await bot.telegram.setMyDescription(
+    "Official Denbegnaye AI support. Get help with Agent Builder, workflow setup, templates, Company Knowledge, integrations, and troubleshooting. Send a question here or use /help for support links. Never share passwords, API keys, or verification codes."
+  );
+  await bot.telegram.setMyShortDescription(
+    "AI support for Denbegnaye workflows, integrations, and troubleshooting."
+  );
   await bot.telegram.setMyCommands([
     { command: "start", description: "Open Denbegnaye AI Support" },
     { command: "help", description: "Get help using the support bot" },
