@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
+const { buildDenbegnayeSupportPrompt } = require("./denbegnayeSupportPrompt");
 const {
   buildWelcomeMessage,
   createWelcomeKeyboard,
@@ -53,6 +54,15 @@ test("welcome message greets the user and includes a secret-sharing warning", ()
   assert.match(message, /Company Knowledge/);
   assert.match(message, /Troubleshooting and getting started/);
   assert.match(message, /never share passwords, API keys, verification codes, or payment details/i);
+});
+
+test("support knowledge includes verified founders, page guidance, and configured support URL", () => {
+  const prompt = buildDenbegnayeSupportPrompt("https://t.me/DenbegnayeAI");
+
+  assert.match(prompt, /Fiseha Lidetu and Awoke Zemenu Getahun/);
+  assert.match(prompt, /privacy-policy/);
+  assert.match(prompt, /Seller Center/);
+  assert.match(prompt, /Official Telegram support URL: https:\/\/t\.me\/DenbegnayeAI/);
 });
 
 test("long AI responses are split into Telegram-sized messages without losing text", () => {

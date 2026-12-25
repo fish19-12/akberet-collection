@@ -1,5 +1,5 @@
 const { Markup, Telegraf } = require("telegraf");
-const denbegnayeSupportPrompt = require("./denbegnayeSupportPrompt");
+const { buildDenbegnayeSupportPrompt } = require("./denbegnayeSupportPrompt");
 
 const MAX_INPUT_CHARACTERS = 4000;
 const MAX_CONVERSATION_MESSAGES = 12;
@@ -132,7 +132,7 @@ function isRateLimited(chatId) {
   return false;
 }
 
-async function requestDeepSeekAnswer(messages) {
+async function requestDeepSeekAnswer(messages, supportUrl) {
   const apiKey = process.env.DEEPSEEK_API_KEY?.trim();
   if (!apiKey) {
     throw new Error("DEEPSEEK_API_KEY is required for Telegram AI support.");
@@ -146,7 +146,10 @@ async function requestDeepSeekAnswer(messages) {
     },
     body: JSON.stringify({
       model: "deepseek-chat",
-      messages: [{ role: "system", content: denbegnayeSupportPrompt }, ...messages],
+      messages: [
+        { role: "system", content: buildDenbegnayeSupportPrompt(supportUrl) },
+        ...messages,
+      ],
       max_tokens: 1200,
       temperature: 0.7,
       stream: false,
@@ -265,7 +268,7 @@ async function startTelegramBot() {
 
     try {
       await ctx.sendChatAction("typing");
-      const answer = await requestDeepSeekAnswer(nextMessages);
+      const answer = await requestDeepSeekAnswer(nextMessages, links.supportUrl);
       conversations.set(
         ctx.chat.id,
         [...nextMessages, { role: "assistant", content: answer }].slice(
