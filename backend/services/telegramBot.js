@@ -70,14 +70,21 @@ function createWelcomeKeyboard({ supportUrl, communityUrl, channelUrl, websiteUr
 function buildWelcomeMessage(firstName) {
   const greeting = firstName?.trim() ? `, ${firstName.trim()}` : "";
   return [
-    `Welcome${greeting} to Denbegnaye AI Support.`,
+    `👋 Welcome${greeting} to Denbegnaye AI Support!`,
     "",
-    "I can help you with:",
-    "• Agent Builder and workflow setup",
-    "• Templates and Company Knowledge",
-    "• Integrations and troubleshooting",
+    "I’m Denbegnaye’s AI assistant. Ask me anything about using the platform.",
     "",
-    "Send a question here or choose one of the links below. Never send passwords, API keys, verification codes, or payment details.",
+    "I can help with:",
+    "🤖 Building AI agents and workflows",
+    "🧩 Templates, nodes, and integrations",
+    "📚 Company Knowledge",
+    "🛠️ Troubleshooting and getting started",
+    "",
+    "Try asking: “How do I build my first workflow?”",
+    "",
+    "Type your question below, or use the buttons to contact support, join the community, or visit Denbegnaye.",
+    "",
+    "🔒 Never share passwords, API keys, verification codes, or payment details.",
   ].join("\n");
 }
 
@@ -287,10 +294,10 @@ async function startTelegramBot() {
   });
 
   await bot.telegram.setMyDescription(
-    "Official Denbegnaye AI support. Get help with Agent Builder, workflow setup, templates, Company Knowledge, integrations, and troubleshooting. Send a question here or use /help for support links. Never share passwords, API keys, or verification codes."
+    "Official Denbegnaye AI support. Ask about building AI agents and workflows, templates, nodes, Company Knowledge, integrations, and troubleshooting. Start a chat for practical guidance. Never share passwords, API keys, or verification codes."
   );
   await bot.telegram.setMyShortDescription(
-    "AI support for Denbegnaye workflows, integrations, and troubleshooting."
+    "Ask about Denbegnaye agents, workflows, templates, knowledge, and integrations."
   );
   await bot.telegram.setMyCommands([
     { command: "start", description: "Open Denbegnaye AI Support" },

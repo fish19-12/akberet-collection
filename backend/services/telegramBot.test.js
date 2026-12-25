@@ -47,10 +47,12 @@ test("welcome message greets the user and includes a secret-sharing warning", ()
   const message = buildWelcomeMessage("Amanuel");
 
   assert.match(message, /Welcome, Amanuel to Denbegnaye AI Support/);
-  assert.match(message, /Agent Builder and workflow setup/);
-  assert.match(message, /Templates and Company Knowledge/);
-  assert.match(message, /Integrations and troubleshooting/);
-  assert.match(message, /never send passwords, API keys, verification codes, or payment details/i);
+  assert.match(message, /Ask me anything about using the platform/);
+  assert.match(message, /Building AI agents and workflows/);
+  assert.match(message, /Templates, nodes, and integrations/);
+  assert.match(message, /Company Knowledge/);
+  assert.match(message, /Troubleshooting and getting started/);
+  assert.match(message, /never share passwords, API keys, verification codes, or payment details/i);
 });
 
 test("long AI responses are split into Telegram-sized messages without losing text", () => {
