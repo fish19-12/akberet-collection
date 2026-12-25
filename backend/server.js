@@ -6,6 +6,7 @@ const http = require("http");
 const { Server } = require("socket.io");
 
 const connectDB = require("./config/db");
+const startTelegramBot = require("./services/telegramBot").startTelegramBot;
 
 dotenv.config();
 
@@ -153,10 +154,12 @@ app.get("/", (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-server.listen(
-  PORT,
+server.listen(PORT, () => {
+  console.log(`🚀 Server running on port ${PORT}`);
 
-  () => {
-    console.log(`🚀 Server running on port ${PORT}`);
-  },
-);
+  if (process.env.TELEGRAM_BOT_ENABLED === "true") {
+    startTelegramBot().catch(error => {
+      console.error("Telegram bot startup failed:", error.message);
+    });
+  }
+});
