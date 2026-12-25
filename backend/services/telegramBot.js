@@ -293,17 +293,6 @@ async function startTelegramBot() {
     }
   });
 
-  await bot.telegram.setMyDescription(
-    "Official Denbegnaye AI support. Ask about building AI agents and workflows, templates, nodes, Company Knowledge, integrations, and troubleshooting. Start a chat for practical guidance. Never share passwords, API keys, or verification codes."
-  );
-  await bot.telegram.setMyShortDescription(
-    "Ask about Denbegnaye agents, workflows, templates, knowledge, and integrations."
-  );
-  await bot.telegram.setMyCommands([
-    { command: "start", description: "Open Denbegnaye AI Support" },
-    { command: "help", description: "Get help using the support bot" },
-    { command: "new", description: "Start a fresh support conversation" },
-  ]);
   await bot.launch();
 
   const username = process.env.TELEGRAM_BOT_USERNAME?.trim().replace(/^@/, "");
@@ -312,6 +301,45 @@ async function startTelegramBot() {
       ? `Denbegnaye Telegram support bot started (@${username}).`
       : "Denbegnaye Telegram support bot started."
   );
+
+  const profileUpdates = [
+    [
+      "description",
+      () =>
+        bot.telegram.setMyDescription(
+          "Official Denbegnaye AI support. Ask about building AI agents and workflows, templates, nodes, Company Knowledge, integrations, and troubleshooting. Start a chat for practical guidance. Never share passwords, API keys, or verification codes."
+        ),
+    ],
+    [
+      "short description",
+      () =>
+        bot.telegram.setMyShortDescription(
+          "Ask about Denbegnaye agents, workflows, templates, knowledge, and integrations."
+        ),
+    ],
+    [
+      "commands",
+      () =>
+        bot.telegram.setMyCommands([
+          { command: "start", description: "Open Denbegnaye AI Support" },
+          { command: "help", description: "Get help using the support bot" },
+          { command: "new", description: "Start a fresh support conversation" },
+        ]),
+    ],
+  ];
+
+  void Promise.allSettled(profileUpdates.map(([, update]) => update())).then(results => {
+    results.forEach((result, index) => {
+      if (result.status === "rejected") {
+        const error = result.reason;
+        console.error("Telegram bot profile update failed.", {
+          setting: profileUpdates[index][0],
+          errorName: error instanceof Error ? error.name : "UnknownError",
+          errorCode: error?.response?.error_code,
+        });
+      }
+    });
+  });
 
   return bot;
 }
