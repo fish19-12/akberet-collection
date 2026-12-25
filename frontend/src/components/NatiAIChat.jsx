@@ -11,6 +11,7 @@ import {
 
 import axios from "axios";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const TELEGRAM_SUPPORT_URL = "https://t.me/DenbegnayeSupportBot";
 
 function renderMarkdownContent(content) {
   if (!content) return null;
@@ -72,7 +73,7 @@ export default function NatiAIChat() {
 
 ዓለም አቀፍ ትዕዛዞች እንቀበላለን፤ ወደ ዱባይ፣ ሳውዲ አረቢያ፣ አሜሪካ እና ሌሎች መዳረሻዎች ማድረስ አለ። የማድረሻ ዋጋና ጊዜ እንደ መዳረሻው ስለሚለያይ ያረጋግጡ።
 
-የቴሌግራም ድጋፍ: @alpha_zu (ትዕዛዝ ለመላክ ሳይሆን ለውይይት ብቻ)።`
+የቴሌግራም ድጋፍ: @DenbegnayeSupportBot (ትዕዛዝ ለመላክ ሳይሆን ለውይይት ብቻ)።`
     : `Welcome to Akberet Collection. Akberet is the founder and fashion designer behind the brand, creating Habesha, cultural, contemporary, and custom designs. The About page lists 420K+ TikTok followers.
 
 How to order:
@@ -82,7 +83,7 @@ How to order:
 
 Worldwide orders are accepted, with delivery to Dubai, Saudi Arabia, the United States, and other destinations. Confirm destination availability, delivery fees, and timing with the team.
 
-Telegram support: @alpha_zu (chat support only, not for submitting orders).`;
+Telegram support: @DenbegnayeSupportBot (chat support only, not for submitting orders).`;
 
   const [open, setOpen] = useState(false);
 
@@ -363,7 +364,7 @@ p-4
 "
               >
                 <a
-                  href="https://t.me/alpha_zu"
+                  href={TELEGRAM_SUPPORT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mb-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#229ED9] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#168ac2]"
